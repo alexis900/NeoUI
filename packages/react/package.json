@@ -1,0 +1,32 @@
+{
+  "name": "@neoui/react",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "sideEffects": [
+    "./src/styles.css"
+  ],
+  "peerDependencies": {
+    "@neoui/core": "0.1.0",
+    "react": ">=19 <20"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    },
+    "./styles.css": "./src/styles.css"
+  },
+  "scripts": {
+    "build": "tsc -b"
+  },
+  "files": [
+    "dist",
+    "src/**/*.css",
+    "README.md"
+  ],
+  "devDependencies": {
+    "@neoui/core": "workspace:*"
+  }
+}

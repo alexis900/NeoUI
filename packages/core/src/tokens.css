@@ -1,0 +1,64 @@
+:root {
+  color-scheme: light;
+  --neo-color-accent: #176b58;
+  --neo-color-accent-hover: #0f4f42;
+  --neo-color-accent-subtle: #e4f1ed;
+  --neo-color-success: #176b58;
+  --neo-color-warning: #bb7417;
+  --neo-color-danger: #c34d4d;
+  --neo-surface-canvas: #f4f7f6;
+  --neo-surface-raised: #ffffff;
+  --neo-surface-muted: #f7fbf9;
+  --neo-text-primary: #17202a;
+  --neo-text-secondary: #48635a;
+  --neo-text-muted: #6f7d87;
+  --neo-border-default: #e1e9e6;
+  --neo-border-strong: #a9cec1;
+  --neo-space-1: 4px;
+  --neo-space-2: 8px;
+  --neo-space-3: 12px;
+  --neo-space-4: 16px;
+  --neo-space-6: 24px;
+  --neo-space-8: 32px;
+  --neo-radius-sm: 8px;
+  --neo-radius-md: 12px;
+  --neo-radius-lg: 16px;
+  --neo-radius-xl: 20px;
+  --neo-shadow-sm: 0 2px 8px rgba(28, 61, 52, .06);
+  --neo-shadow-md: 0 8px 20px rgba(28, 61, 52, .10);
+  --neo-shadow-lg: 0 14px 35px rgba(28, 61, 52, .07);
+  --neo-motion-fast: 120ms ease;
+  --neo-motion-normal: 180ms ease;
+  --neo-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --neo-font-size-sm: 12px;
+  --neo-font-size-md: 15px;
+  --neo-font-size-lg: 18px;
+  --neo-breakpoint-sm: 480px;
+  --neo-breakpoint-md: 768px;
+  --neo-breakpoint-lg: 1024px;
+  --neo-control-min-height: 44px;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+  --neo-color-accent: #176b58;
+  --neo-color-accent-hover: #0f4f42;
+  --neo-color-accent-subtle: #1c2b25;
+  --neo-color-success: #7fd6b8;
+  --neo-color-warning: #e8b35f;
+  --neo-color-danger: #f08b8b;
+  --neo-surface-canvas: #0f1512;
+  --neo-surface-raised: #16201c;
+  --neo-surface-muted: #1b2823;
+  --neo-text-primary: #e2ede8;
+  --neo-text-secondary: #b9d0c6;
+  --neo-text-muted: #8fa79d;
+  --neo-border-default: #26332e;
+  --neo-border-strong: #2b3a34;
+  --neo-shadow-sm: 0 2px 8px rgba(0, 0, 0, .22);
+  --neo-shadow-md: 0 8px 20px rgba(0, 0, 0, .28);
+  --neo-shadow-lg: 0 14px 35px rgba(0, 0, 0, .35);
+}
+
+[data-neo-density="compact"] { --neo-control-min-height: 44px; --neo-space-3: 8px; --neo-space-4: 12px; }
+[data-neo-density="comfortable"] { --neo-control-min-height: 44px; }
