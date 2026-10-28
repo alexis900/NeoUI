@@ -27,6 +27,6 @@
     "README.md"
   ],
   "devDependencies": {
-    "@neoui/core": "workspace:*"
+    "@neoui/core": "0.1.0"
   }
 }
