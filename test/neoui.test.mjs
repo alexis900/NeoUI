@@ -63,3 +63,71 @@ describe('NeoUI accessible component states', () => {
     assert.match(componentCss, /prefers-reduced-motion/);
   });
 });
+
+describe('NeoUI application shell', () => {
+  it('composes skip link, top bar, sidebar, main target and mobile navigation', () => {
+    const items = [
+      { id: 'home', label: 'Home', href: '#home', active: true },
+      { id: 'admin', label: 'Admin', href: '#admin', hidden: true },
+      { id: 'save', label: 'Save', disabled: true },
+    ];
+    const html = renderToStaticMarkup(React.createElement(ui.AppShell, {
+      busy: true,
+      contentId: 'main-content',
+      skipLink: React.createElement(ui.SkipLink, { href: '#main-content' }, 'Skip to content'),
+      header: React.createElement(ui.TopBar, { eyebrow: 'Inventory', title: 'Items', actions: React.createElement('button', { type: 'button' }, 'Action') }),
+      sidebar: React.createElement(ui.SidebarNav, { label: 'Primary', items }),
+      navigation: React.createElement(ui.BottomNav, { label: 'Primary', items }),
+    }, React.createElement('section', null, 'Content')));
+
+    assert.match(html, /<a[^>]+href="#main-content"[^>]+class="[^"]*neo-skip-link/);
+    assert.match(html, /<header[^>]+class="[^"]*neo-top-bar/);
+    assert.match(html, /<p[^>]+class="neo-top-bar__eyebrow"[^>]*>Inventory<\/p>/);
+    assert.match(html, /<h1[^>]+class="neo-top-bar__title"[^>]*>Items<\/h1>/);
+    assert.match(html, /<nav[^>]+class="[^"]*neo-sidebar-nav[^"]*"[^>]+aria-label="Primary"/);
+    assert.match(html, /<nav[^>]+class="[^"]*neo-bottom-nav[^"]*"[^>]+aria-label="Primary"/);
+    assert.match(html, /<main[^>]+id="main-content"[^>]+tabindex="-1"/);
+    assert.match(html, /aria-busy="true"/);
+    assert.match(html, /Content/);
+  });
+
+  it('marks the current item and skips hidden or disabled items', () => {
+    const items = [
+      { id: 'home', label: 'Home', href: '#home', active: true },
+      { id: 'admin', label: 'Admin', href: '#admin', hidden: true },
+      { id: 'save', label: 'Save', disabled: true },
+    ];
+    const sidebar = renderToStaticMarkup(React.createElement(ui.SidebarNav, { label: 'Primary', items }));
+    assert.match(sidebar, /<a[^>]+href="#home"[^>]+aria-current="page"/);
+    assert.doesNotMatch(sidebar, /Admin/);
+    assert.match(sidebar, /<button[^>]+type="button"[^>]+disabled=""/);
+    assert.match(sidebar, /Save/);
+  });
+
+  it('renders a recoverable error page with caller-provided copy', () => {
+    const html = renderToStaticMarkup(React.createElement(ui.ErrorPage, {
+      title: 'Something went wrong', description: 'Try again without losing your data.', retryLabel: 'Retry', onRetry() {},
+    }));
+    assert.match(html, /role="alert"/);
+    assert.match(html, /aria-labelledby="[^"]+"/);
+    assert.match(html, /Something went wrong/);
+    assert.match(html, /Try again without losing your data\./);
+    assert.match(html, /<button[^>]*>Retry<\/button>/);
+  });
+
+  it('lets the client render its own fallback and keeps children when nothing fails', () => {
+    const shell = (text) => renderToStaticMarkup(React.createElement(ui.ErrorBoundary, {
+      fallback: ({ error }) => `fallback: ${error.message}`,
+    }, text));
+    assert.equal(shell('safe content'), 'safe content');
+  });
+
+  it('keeps the skip link off-screen until focus and switches desktop/mobile navigation', async () => {
+    const css = await readFile(fileURLToPath(new URL('../packages/react/src/styles.css', import.meta.url)), 'utf8');
+    assert.match(css, /\.neo-skip-link[^\{]*\{[^}]*transform: translateY\(-200%\)/);
+    assert.match(css, /\.neo-skip-link:focus[^\{]*\{[^}]*transform: translateY\(0\)/);
+    assert.match(css, /\.neo-bottom-nav[^\{]*\{[^}]*position: fixed/);
+    assert.match(css, /@media \(min-width: 768px\)[\s\S]*?\.neo-sidebar-nav \{ display: block;/);
+    assert.match(css, /@media \(min-width: 768px\)[\s\S]*?\.neo-bottom-nav \{ display: none;/);
+  });
+});

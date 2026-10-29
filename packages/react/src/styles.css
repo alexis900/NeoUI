@@ -52,7 +52,57 @@
 .neo-empty-state h2 { margin: 0; color: var(--neo-text-primary); }
 .neo-empty-state p { margin: 0; color: var(--neo-text-muted); }
 .neo-app-shell__status { margin-bottom: var(--neo-space-3); }
+.neo-skip-link {
+  position: absolute; top: var(--neo-space-4); left: var(--neo-space-4); z-index: 100;
+  transform: translateY(-200%); padding: var(--neo-space-2) var(--neo-space-4);
+  border-radius: var(--neo-radius-md); background: var(--neo-color-accent); color: #fff;
+  font-weight: 700; text-decoration: none;
+}
+.neo-skip-link:focus, .neo-skip-link:focus-visible { transform: translateY(0); }
+
+.neo-top-bar { display: flex; align-items: center; justify-content: space-between; gap: var(--neo-space-4); }
+.neo-top-bar__brand { min-width: 0; }
+.neo-top-bar__eyebrow { margin: 0; color: var(--neo-text-muted); font-size: var(--neo-font-size-sm); font-weight: 800; letter-spacing: .14em; text-transform: uppercase; }
+.neo-top-bar__title { margin: 0; color: var(--neo-text-primary); line-height: 1.05; }
+.neo-top-bar__actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: var(--neo-space-2); }
+
+.neo-nav__list { display: grid; gap: var(--neo-space-1); margin: 0; padding: 0; list-style: none; }
+.neo-nav__link {
+  display: flex; align-items: center; gap: var(--neo-space-2); width: 100%;
+  min-height: var(--neo-control-min-height); padding: var(--neo-space-2) var(--neo-space-3);
+  border: 1px solid transparent; border-radius: var(--neo-radius-md); background: transparent;
+  color: var(--neo-text-secondary); font: inherit; font-weight: 700; text-align: left;
+  text-decoration: none; cursor: pointer;
+}
+.neo-nav__link:hover { background: var(--neo-surface-muted); }
+.neo-nav__link[aria-current="page"] { background: var(--neo-color-accent-subtle); color: var(--neo-color-accent); }
+.neo-nav__link:disabled, .neo-nav__link[aria-disabled="true"] { cursor: not-allowed; opacity: .62; }
+.neo-nav__link:focus-visible { outline: 3px solid color-mix(in srgb, var(--neo-color-accent) 28%, transparent); outline-offset: 2px; }
+.neo-nav__icon { display: inline-flex; justify-content: center; width: 1.35em; font-size: 1.1em; }
+
+.neo-sidebar-nav { display: none; }
+.neo-bottom-nav {
+  position: fixed; inset: auto 0 0 0; z-index: 30;
+  border-top: 1px solid var(--neo-border-default); background: var(--neo-surface-raised);
+  box-shadow: var(--neo-shadow-lg); padding-bottom: env(safe-area-inset-bottom);
+}
+.neo-bottom-nav .neo-nav__list { grid-auto-flow: column; grid-auto-columns: 1fr; gap: 0; }
+.neo-bottom-nav .neo-nav__link { flex-direction: column; justify-content: center; gap: 2px; min-height: 58px; padding: var(--neo-space-1); border-radius: 0; font-size: var(--neo-font-size-sm); text-align: center; }
+.neo-bottom-nav .neo-nav__link[aria-current="page"] { background: transparent; }
+.neo-bottom-nav .neo-nav__icon { font-size: 1.2em; }
+
+@media (min-width: 768px) {
+  .neo-app-shell__body { display: grid; grid-template-columns: minmax(180px, 220px) minmax(0, 1fr); align-items: start; gap: var(--neo-space-6); }
+  .neo-sidebar-nav { display: block; position: sticky; top: var(--neo-space-4); }
+  .neo-bottom-nav { display: none; }
+}
+
 .neo-app-shell__content { min-width: 0; }
+.neo-app-shell__content:focus { outline: none; }
+.neo-error-page { display: grid; place-items: center; min-height: 60vh; padding: var(--neo-space-6); }
+.neo-error-page__panel { display: grid; gap: var(--neo-space-4); width: min(100%, 460px); padding: var(--neo-space-6); border: 1px solid var(--neo-border-default); border-radius: var(--neo-radius-xl); background: var(--neo-surface-raised); box-shadow: var(--neo-shadow-lg); text-align: center; }
+.neo-error-page__panel h1 { margin: 0; color: var(--neo-text-primary); }
+.neo-error-page__panel p { margin: 0; color: var(--neo-text-muted); }
 .neo-item-list { margin-top: var(--neo-space-3); }
 .neo-item-list__rows { display: grid; margin: var(--neo-space-3) 0 0; padding: 0; list-style: none; }
 .neo-item-row { display: flex; align-items: center; justify-content: space-between; gap: var(--neo-space-3); width: 100%; min-height: 60px; padding: var(--neo-space-3) 0; border: 0; border-top: 1px solid var(--neo-border-default); background: transparent; color: var(--neo-text-primary); font: inherit; text-align: left; cursor: pointer; }
