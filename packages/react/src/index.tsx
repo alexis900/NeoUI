@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, useId, useRef, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
+import { Component, forwardRef, useEffect, useId, useRef, type ButtonHTMLAttributes, type HTMLAttributes, type InputHTMLAttributes, type MouseEvent, type ReactNode, type SelectHTMLAttributes, type TextareaHTMLAttributes } from 'react';
 
 export type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> & {
   variant?: 'primary' | 'secondary' | 'tertiary' | 'danger';
@@ -109,19 +109,140 @@ export function EmptyState({ title, description, action, className }: { title: s
   </Card>;
 }
 
+/** A navigation entry rendered by `SidebarNav` and `BottomNav`. */
+export type NavItem = {
+  id: string;
+  label: string;
+  icon?: ReactNode;
+  /** Renders a link when present; otherwise the item is a button. */
+  href?: string;
+  active?: boolean;
+  disabled?: boolean;
+  /** Hidden items are not rendered at all (presentation only, never an authz check). */
+  hidden?: boolean;
+  onSelect?: () => void;
+};
+
+/** Anchor that lets keyboard users jump past repeated navigation. Point it at `AppShell`'s `contentId`. */
+export function SkipLink({ href = '#neo-main-content', className, children }: { href?: string; className?: string; children: ReactNode }) {
+  return <a href={href} className={classes('neo-skip-link', className)}>{children}</a>;
+}
+
+/** Product-owned header composition: brand block plus trailing actions. */
+export function TopBar({ eyebrow, title, actions, className, children }: {
+  eyebrow?: ReactNode;
+  title: ReactNode;
+  actions?: ReactNode;
+  className?: string;
+  children?: ReactNode;
+}) {
+  return <header className={classes('neo-top-bar', className)}>
+    <div className="neo-top-bar__brand">
+      {eyebrow && <p className="neo-top-bar__eyebrow">{eyebrow}</p>}
+      <h1 className="neo-top-bar__title">{title}</h1>
+      {children}
+    </div>
+    {actions && <div className="neo-top-bar__actions">{actions}</div>}
+  </header>;
+}
+
+function NavList({ items }: { items: NavItem[] }) {
+  return <ul className="neo-nav__list">
+    {items.filter((item) => !item.hidden).map((item) => {
+      const content = <>
+        {item.icon != null && <span className="neo-nav__icon" aria-hidden="true">{item.icon}</span>}
+        <span className="neo-nav__label">{item.label}</span>
+      </>;
+      return <li key={item.id} className="neo-nav__item">
+        {item.href
+          ? <a
+              href={item.href}
+              className="neo-nav__link"
+              aria-current={item.active ? 'page' : undefined}
+              aria-disabled={item.disabled || undefined}
+              tabIndex={item.disabled ? -1 : undefined}
+              onClick={item.disabled ? (event: MouseEvent<HTMLAnchorElement>) => event.preventDefault() : item.onSelect}
+            >{content}</a>
+          : <button
+              type="button"
+              className="neo-nav__link"
+              aria-current={item.active ? 'page' : undefined}
+              disabled={item.disabled}
+              onClick={item.onSelect}
+            >{content}</button>}
+      </li>;
+    })}
+  </ul>;
+}
+
+/** Desktop navigation. Product code supplies items, labels and what an item does. */
+export function SidebarNav({ items, label, className }: { items: NavItem[]; label: string; className?: string }) {
+  return <nav className={classes('neo-sidebar-nav', className)} aria-label={label}><NavList items={items} /></nav>;
+}
+
+/** One-handed mobile navigation. Items use the same contract as `SidebarNav`. */
+export function BottomNav({ items, label, className }: { items: NavItem[]; label: string; className?: string }) {
+  return <nav className={classes('neo-bottom-nav', className)} aria-label={label}><NavList items={items} /></nav>;
+}
+
+/** Recovery screen for render errors. Copy and retry behaviour belong to the application. */
+export function ErrorPage({ title, description, retryLabel, onRetry, className, children }: {
+  title: string;
+  description: string;
+  retryLabel?: string;
+  onRetry?: () => void;
+  className?: string;
+  children?: ReactNode;
+}) {
+  const titleId = useId();
+  return <main className={classes('neo-error-page', className)}>
+    <section className="neo-error-page__panel" role="alert" aria-labelledby={titleId}>
+      <h1 id={titleId}>{title}</h1>
+      <p>{description}</p>
+      {onRetry && retryLabel && <Button type="button" onClick={onRetry}>{retryLabel}</Button>}
+      {children}
+    </section>
+  </main>;
+}
+
+export type ErrorBoundaryFallback = (state: { error: Error; reset: () => void }) => ReactNode;
+
+/** Catches render errors and hands them to an application-provided fallback. */
+export class ErrorBoundary extends Component<{ children: ReactNode; fallback: ErrorBoundaryFallback }, { error: Error | null }> {
+  state: { error: Error | null } = { error: null };
+
+  static getDerivedStateFromError(error: Error) {
+    return { error };
+  }
+
+  private reset = () => this.setState({ error: null });
+
+  render() {
+    return this.state.error ? this.props.fallback({ error: this.state.error, reset: this.reset }) : this.props.children;
+  }
+}
+
 /** Generic application frame. Navigation, copy, routing and application state remain consumer-owned. */
-export function AppShell({ header, status, navigation, busy = false, className, children }: {
+export function AppShell({ header, status, sidebar, navigation, skipLink, contentId, busy = false, className, children }: {
   header: ReactNode;
   status?: ReactNode;
+  sidebar?: ReactNode;
   navigation?: ReactNode;
+  skipLink?: ReactNode;
+  contentId?: string;
   busy?: boolean;
   className?: string;
   children: ReactNode;
 }) {
-  return <main className={classes('app', 'neo-app-shell', className)} aria-busy={busy || undefined}>
-    {header}{status && <div className="neo-app-shell__status">{status}</div>}
-    <div className="neo-app-shell__content">{children}</div>{navigation}
-  </main>;
+  return <div className={classes('app', 'neo-app-shell', className)} aria-busy={busy || undefined}>
+    {skipLink}{header}
+    {status && <div className="neo-app-shell__status">{status}</div>}
+    <div className="neo-app-shell__body">
+      {sidebar}
+      <main id={contentId} tabIndex={contentId ? -1 : undefined} className="neo-app-shell__content">{children}</main>
+    </div>
+    {navigation}
+  </div>;
 }
 
 export type DialogProps = {
