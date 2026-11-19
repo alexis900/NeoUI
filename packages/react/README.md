@@ -21,6 +21,8 @@ Toda copia visible se pasa por props. El estado relevante es controlado por la a
 - Navegación: `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`.
 - Utilidad: `VisuallyHidden`, `SkipLink`.
 
+`Menu` acepta `triggerLabel` cuando el disparador no tiene texto visible (por ejemplo, un avatar).
+
 ## Accesibilidad
 
 - Etiquetas y descripciones asociadas con `aria-*`.
