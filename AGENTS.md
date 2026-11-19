@@ -14,6 +14,8 @@ Run from the repository root:
 ```sh
 pnpm install --frozen-lockfile
 pnpm build
+pnpm catalog:check
+pnpm catalog:build
 pnpm test
 ```
 
@@ -48,6 +50,9 @@ Keep both package versions at `0.1.0` until the release policy says otherwise. C
 ## Testing
 
 - `node --test` with Vite SSR for rendered markup and token contracts.
+- `test/contrast.test.mjs` parses `tokens.css`, resolves `var()` chains and asserts WCAG AA contrast for text pairs and non-text control boundaries in both themes.
+- `test/a11y.test.mjs` renders the full catalog in jsdom and fails on any critical or serious axe violation; `color-contrast` is covered by the token test because jsdom has no layout.
+- Keep `catalog/` rendering the real components: it is both documentation and the axe fixture.
 - Add tests for every new component and every accessibility guarantee.
 - Do not weaken tests to make a change pass; fix the component or document the limitation.
 

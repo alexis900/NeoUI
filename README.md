@@ -40,6 +40,17 @@ La aplicación decide y persiste el tema. NeoUI no escribe en `localStorage` ni 
 - **Navegación:** `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`.
 - **Utilidad:** `VisuallyHidden`.
 
+## Catálogo
+
+`catalog/` contiene una página ejecutable con los componentes en contexto.
+
+```sh
+pnpm catalog        # servidor local con recarga
+pnpm catalog:build  # build estático en dist-catalog/
+```
+
+El catálogo es también el sujeto de las pruebas de accesibilidad: `test/a11y.test.mjs` lo renderiza en jsdom y ejecuta axe sobre la página completa.
+
 ## Contrato
 
 - Estado relevante controlado (`open`, `sort`, `activeId`, `selectedIds`).
