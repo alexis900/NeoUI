@@ -104,11 +104,15 @@ export function Tabs({
 
 export function Menu({
   label,
+  triggerLabel,
   children,
   align = 'start',
   className,
 }: {
+  /** Visible trigger content. */
   label: ReactNode;
+  /** Accessible name for the trigger when the visible content is not text. */
+  triggerLabel?: string;
   children: ReactNode;
   align?: 'start' | 'end';
   className?: string;
@@ -138,6 +142,7 @@ export function Menu({
         type="button"
         className="neo-menu__trigger"
         aria-haspopup="menu"
+        aria-label={triggerLabel}
         aria-expanded={open}
         onClick={() => setOpen((value) => !value)}
       >

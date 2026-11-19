@@ -115,6 +115,19 @@ describe('layout', () => {
     assert.match(html, /aria-expanded="false"/);
   });
 
+  it('gives the menu trigger an accessible name and expanded state', () => {
+    const html = render(
+      React.createElement(
+        ui.Menu,
+        { label: 'AD', triggerLabel: 'Account menu' },
+        React.createElement(ui.MenuItem, null, 'Sign out'),
+      ),
+    );
+    assert.match(html, /aria-label="Account menu"/);
+    assert.match(html, /aria-haspopup="menu"/);
+    assert.match(html, /aria-expanded="false"/);
+  });
+
   it('renders breadcrumb current page and tabs semantics', () => {
     const breadcrumb = render(
       React.createElement(ui.Breadcrumb, {
