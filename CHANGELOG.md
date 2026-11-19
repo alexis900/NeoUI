@@ -16,6 +16,11 @@
 - Verificación automática de contraste AA sobre los tokens en ambos temas.
 - Prueba de axe sobre el catálogo completo: sin violaciones críticas ni serias.
 
+### Fixed
+
+- Los toasts pausan su temporizador al enfocar o pasar el ratón y lo reanudan con el tiempo restante.
+- `Menu` exige nombre accesible cuando el disparador es solo un icono o avatar.
+
 ### Removed
 
 - Paquete `@neoui/core` anterior, sustituido por `@neoui/tokens`.
