@@ -12,12 +12,18 @@
   ],
   "scripts": {
     "build": "tsc -b packages/tokens packages/react",
+    "catalog": "vite --config catalog/vite.config.ts",
+    "catalog:build": "vite build --config catalog/vite.config.ts",
+    "catalog:check": "tsc -p catalog/tsconfig.json",
     "test": "node --test \"test/**/*.test.mjs\"",
-    "check": "pnpm build && pnpm test"
+    "check": "pnpm build && pnpm catalog:check && pnpm catalog:build && pnpm test"
   },
   "devDependencies": {
+    "@types/node": "^26.6.6",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
+    "axe-core": "^4.14.1",
+    "jsdom": "^31.0.1",
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "typescript": "^5.9.3",
