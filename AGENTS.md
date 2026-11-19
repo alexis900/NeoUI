@@ -1,15 +1,71 @@
 # NeoUI repository guide
 
-NeoUI owns shared frontend tokens and generic React components for Neo applications. It must not own product routing, API access, authentication policy, persistence, or translated user-facing copy.
+NeoUI owns shared visual tokens and generic React components for Neo applications. It must not own product routing, API access, authentication policy, persistence, or translated user-facing copy.
 
-## Packages and commands
+## Packages
 
-- `packages/core` is framework-neutral; keep React out of it.
-- `packages/react` may depend on `@neoui/core` and declares React as a peer dependency.
-- Run `pnpm install --frozen-lockfile`, `pnpm build`, and `pnpm test` from the repository root.
-- Keep package versions aligned until the release policy says otherwise. Consumer applications pin a reviewed tag/commit through their NeoUI submodule.
-- Keep generated `dist/` artifacts out of source control. Consumers build from source as part of their workspace.
+- `packages/tokens` is framework-neutral: CSS variables plus a TypeScript token contract. Keep React out of it.
+- `packages/react` depends on `@neoui/tokens` and declares React as a peer dependency.
+
+## Commands
+
+Run from the repository root:
+
+```sh
+pnpm install --frozen-lockfile
+pnpm build
+pnpm test
+```
+
+Keep both package versions at `0.1.0` until the release policy says otherwise. Consumers pin a reviewed tag through a Git submodule and compile from source.
 
 ## Boundaries
 
-NeoUI is build-time code, never a runtime service. Keep application-specific routes, domain state, backend/API contracts, authorization, persistence, and translations in each product. Do not add dependencies on NeoHub or other Neo products.
+- NeoUI is build-time code, never a runtime service.
+- No routes, API clients, session handling, authorization, persistence, business state, or product copy.
+- No dependency on NeoID, NeoHub, or any other Neo product.
+- All visible text is supplied by the consumer through props.
+- Applications must not fork or locally edit NeoUI source.
+
+## Tokens
+
+- Three layers: primitive (`--neo-primitive-*`, private), semantic (public), component.
+- The public contract is `neoTokens` in `packages/tokens/src/index.ts`.
+- Every token in `neoTokens` must exist in `tokens.css`; the test suite enforces it.
+- Dark theme via `[data-theme="dark"]`; density via `[data-density]`.
+- Do not hardcode colors in component CSS when a semantic token exists.
+- New or changed tokens require updated contrast checks and documentation.
+
+## Components
+
+- Controlled state for anything meaningful (`open`, `sort`, `activeId`, `selectedIds`).
+- No router, data fetching, form libraries, or i18n inside components.
+- Accessibility is part of the contract: labels, names, focus management, keyboard, `aria-live`, visible focus, AA contrast.
+- Prefer composition through slots over large configuration objects.
+- CSS classes use the `neo-` prefix; no CSS-in-JS.
+- A new component requires a real consumer need, tests, and documentation.
+
+## Testing
+
+- `node --test` with Vite SSR for rendered markup and token contracts.
+- Add tests for every new component and every accessibility guarantee.
+- Do not weaken tests to make a change pass; fix the component or document the limitation.
+
+## Branches
+
+- Short-lived branches per change (`feat/`, `fix/`, `docs/`, `test/`, `ci/`) merged into `main` through a pull request.
+- If a phase needs several PRs integrated before publishing, open an optional phase branch (`dev/mN`) off `main`, land verified PRs there, and merge it back with a closing PR. Delete it afterwards.
+- `main` must stay releasable at all times; never commit directly to it.
+
+## Versioning and commits
+
+- Semantic versioning: breaking changes bump the minor while in 0.x; a stable API produces 1.0.0.
+- Conventional Commits: `feat(react): ...`, `fix(tokens): ...`, `docs: ...`, `test: ...`, `chore: ...`.
+- Keep `CHANGELOG.md` updated in the same PR.
+- One coherent change per commit; do not mix refactors with features.
+
+## Pull requests
+
+- State the consumer need, the component or token affected, and the accessibility impact.
+- Include tests and, when visual behavior changes, screenshots in light and dark themes.
+- Update the README or package README when the public API changes.
