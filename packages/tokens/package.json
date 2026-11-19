@@ -1,5 +1,5 @@
 {
-  "name": "@neoui/core",
+  "name": "@neoui/tokens",
   "version": "0.1.0",
   "private": true,
   "type": "module",
@@ -14,12 +14,12 @@
     },
     "./tokens.css": "./src/tokens.css"
   },
-  "scripts": {
-    "build": "tsc -b"
-  },
   "files": [
     "dist",
-    "src/**/*.css",
+    "src/tokens.css",
     "README.md"
-  ]
+  ],
+  "scripts": {
+    "build": "tsc -b"
+  }
 }

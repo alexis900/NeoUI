@@ -8,17 +8,38 @@ import { createServer } from 'vite';
 
 let server;
 let ui;
-before(async () => {
-  server = await createServer({ configFile: false, root: new URL('..', import.meta.url).pathname, server: { middlewareMode: true }, appType: 'custom' });
-  ui = await server.ssrLoadModule('./packages/react/src/index.tsx');
-});
-after(async () => { await server?.close(); });
+let tokens;
 
-describe('NeoUI accessible component states', () => {
-  it('associates labels, hints, required state and validation errors with a field', () => {
-    const html = renderToStaticMarkup(React.createElement(ui.TextField, {
-      label: 'Item name', hint: 'Use a short name', error: 'Name is required', required: true, name: 'name',
-    }));
+before(async () => {
+  server = await createServer({
+    configFile: false,
+    root: new URL('..', import.meta.url).pathname,
+    server: { middlewareMode: true },
+    appType: 'custom',
+  });
+  ui = await server.ssrLoadModule('./packages/react/src/index.ts');
+  tokens = await server.ssrLoadModule('./packages/tokens/src/index.ts');
+});
+
+after(async () => {
+  await server?.close();
+});
+
+function render(component) {
+  return renderToStaticMarkup(component);
+}
+
+describe('forms', () => {
+  it('associates label, hint, required state and validation error', () => {
+    const html = render(
+      React.createElement(ui.TextField, {
+        label: 'Email',
+        hint: 'Use your work address',
+        error: 'Email is required',
+        required: true,
+        name: 'email',
+      }),
+    );
     assert.match(html, /<label[^>]+for="neo-field-/);
     assert.match(html, /required=""/);
     assert.match(html, /aria-required="true"/);
@@ -27,107 +48,214 @@ describe('NeoUI accessible component states', () => {
     assert.match(html, /neo-field__error/);
   });
 
-  it('announces loading, disables repeated submission and leaves its label to the app', () => {
-    const html = renderToStaticMarkup(React.createElement(ui.Button, { loading: true, loadingLabel: 'Saving item' }, 'Save'));
+  it('keeps password visibility behind an accessible control', () => {
+    const html = render(
+      React.createElement(ui.PasswordField, {
+        label: 'Password',
+        showLabel: 'Show password',
+        hideLabel: 'Hide password',
+        name: 'password',
+      }),
+    );
+    assert.match(html, /type="password"/);
+    assert.match(html, /aria-pressed="false"/);
+    assert.match(html, /aria-controls="neo-field-/);
+    assert.match(html, /Show password/);
+  });
+
+  it('exposes switch state through role and aria-checked', () => {
+    const html = render(
+      React.createElement(ui.Switch, {
+        label: 'Require MFA',
+        checked: true,
+        onCheckedChange() {},
+      }),
+    );
+    assert.match(html, /role="switch"/);
+    assert.match(html, /aria-checked="true"/);
+    assert.match(html, /aria-labelledby="neo-switch-/);
+  });
+
+  it('announces loading and disables repeated submission', () => {
+    const html = render(
+      React.createElement(ui.Button, { loading: true, loadingLabel: 'Saving' }, 'Save'),
+    );
     assert.match(html, /disabled=""/);
     assert.match(html, /aria-busy="true"/);
-    assert.match(html, /Saving item/);
-  });
-
-  it('uses status semantics and visible text for feedback and progress', () => {
-    const alert = renderToStaticMarkup(React.createElement(ui.Alert, { tone: 'error' }, 'Unable to save'));
-    const spinner = renderToStaticMarkup(React.createElement(ui.Spinner, { label: 'Loading items' }));
-    assert.match(alert, /role="alert"/);
-    assert.match(alert, /Unable to save/);
-    assert.match(spinner, /role="status"/);
-    assert.match(spinner, /aria-label="Loading items"/);
-  });
-
-  it('renders dialog naming and caller-provided close text', () => {
-    const html = renderToStaticMarkup(React.createElement(ui.Dialog, { open: false, title: 'Edit item', closeLabel: 'Close editor', onClose() {} }, 'Dialog content'));
-    assert.match(html, /aria-labelledby="[^"]+"/);
-    assert.match(html, /Close editor/);
-    assert.match(html, /Dialog content/);
-  });
-
-  it('provides semantic light/dark tokens and comfortable/compact density', async () => {
-    const css = await readFile(fileURLToPath(new URL('../packages/core/src/tokens.css', import.meta.url)), 'utf8');
-    const componentCss = await readFile(fileURLToPath(new URL('../packages/react/src/styles.css', import.meta.url)), 'utf8');
-    assert.match(css, /--neo-surface-canvas/);
-    assert.match(css, /\[data-theme="dark"\]/);
-    assert.match(css, /\[data-neo-density="compact"\]/);
-    assert.match(css, /--neo-control-min-height: 44px/);
-    assert.match(css, /\[data-neo-density="compact"\][^{]*\{[^}]*--neo-control-min-height: 44px/);
-    assert.match(componentCss, /\.neo-checkbox[^\{]*\{[^}]*min-height: var\(--neo-control-min-height\)/);
-    assert.match(componentCss, /:focus-visible/);
-    assert.match(componentCss, /prefers-reduced-motion/);
+    assert.match(html, /Saving/);
   });
 });
 
-describe('NeoUI application shell', () => {
-  it('composes skip link, top bar, sidebar, main target and mobile navigation', () => {
-    const items = [
-      { id: 'home', label: 'Home', href: '#home', active: true },
-      { id: 'admin', label: 'Admin', href: '#admin', hidden: true },
-      { id: 'save', label: 'Save', disabled: true },
-    ];
-    const html = renderToStaticMarkup(React.createElement(ui.AppShell, {
-      busy: true,
-      contentId: 'main-content',
-      skipLink: React.createElement(ui.SkipLink, { href: '#main-content' }, 'Skip to content'),
-      header: React.createElement(ui.TopBar, { eyebrow: 'Inventory', title: 'Items', actions: React.createElement('button', { type: 'button' }, 'Action') }),
-      sidebar: React.createElement(ui.SidebarNav, { label: 'Primary', items }),
-      navigation: React.createElement(ui.BottomNav, { label: 'Primary', items }),
-    }, React.createElement('section', null, 'Content')));
-
-    assert.match(html, /<a[^>]+href="#main-content"[^>]+class="[^"]*neo-skip-link/);
-    assert.match(html, /<header[^>]+class="[^"]*neo-top-bar/);
-    assert.match(html, /<p[^>]+class="neo-top-bar__eyebrow"[^>]*>Inventory<\/p>/);
-    assert.match(html, /<h1[^>]+class="neo-top-bar__title"[^>]*>Items<\/h1>/);
-    assert.match(html, /<nav[^>]+class="[^"]*neo-sidebar-nav[^"]*"[^>]+aria-label="Primary"/);
-    assert.match(html, /<nav[^>]+class="[^"]*neo-bottom-nav[^"]*"[^>]+aria-label="Primary"/);
-    assert.match(html, /<main[^>]+id="main-content"[^>]+tabindex="-1"/);
-    assert.match(html, /aria-busy="true"/);
-    assert.match(html, /Content/);
+describe('layout', () => {
+  it('renders application landmarks and the active navigation item', () => {
+    const html = render(
+      React.createElement(
+        ui.AppShell,
+        {
+          header: React.createElement(ui.Header, null, 'NeoID'),
+          sidebar: React.createElement(
+            ui.Sidebar,
+            { label: 'Primary' },
+            React.createElement(
+              ui.SidebarGroup,
+              { label: 'Organization' },
+              React.createElement(ui.SidebarItem, { href: '/admin', active: true }, 'Members'),
+            ),
+          ),
+          openNavigationLabel: 'Open navigation',
+          closeNavigationLabel: 'Close navigation',
+        },
+        React.createElement('h1', null, 'Members'),
+      ),
+    );
+    assert.match(html, /<main[^>]+id="neo-main"/);
+    assert.match(html, /<nav[^>]+aria-label="Primary"/);
+    assert.match(html, /aria-current="page"/);
+    assert.match(html, /aria-controls="neo-sidebar"/);
+    assert.match(html, /aria-expanded="false"/);
   });
 
-  it('marks the current item and skips hidden or disabled items', () => {
-    const items = [
-      { id: 'home', label: 'Home', href: '#home', active: true },
-      { id: 'admin', label: 'Admin', href: '#admin', hidden: true },
-      { id: 'save', label: 'Save', disabled: true },
-    ];
-    const sidebar = renderToStaticMarkup(React.createElement(ui.SidebarNav, { label: 'Primary', items }));
-    assert.match(sidebar, /<a[^>]+href="#home"[^>]+aria-current="page"/);
-    assert.doesNotMatch(sidebar, /Admin/);
-    assert.match(sidebar, /<button[^>]+type="button"[^>]+disabled=""/);
-    assert.match(sidebar, /Save/);
+  it('renders breadcrumb current page and tabs semantics', () => {
+    const breadcrumb = render(
+      React.createElement(ui.Breadcrumb, {
+        label: 'Breadcrumb',
+        items: [{ label: 'Organizations', href: '/organizations' }, { label: 'Acme' }],
+      }),
+    );
+    assert.match(breadcrumb, /aria-label="Breadcrumb"/);
+    assert.match(breadcrumb, /aria-current="page"/);
+
+    const tabs = render(
+      React.createElement(ui.Tabs, {
+        label: 'Sections',
+        activeId: 'general',
+        onChange() {},
+        items: [
+          { id: 'general', label: 'General', content: 'General panel' },
+          { id: 'security', label: 'Security', content: 'Security panel' },
+        ],
+      }),
+    );
+    assert.match(tabs, /role="tablist"/);
+    assert.match(tabs, /aria-selected="true"/);
+    assert.match(tabs, /role="tabpanel"/);
+    assert.match(tabs, /hidden=""/);
+  });
+});
+
+describe('data', () => {
+  it('renders sortable headers, selection and row state', () => {
+    const html = render(
+      React.createElement(ui.Table, {
+        rows: [{ id: '1', name: 'Ada', role: 'Owner' }],
+        columns: [
+          { key: 'name', header: 'Name', sortable: true },
+          { key: 'role', header: 'Role' },
+        ],
+        getRowId: (row) => row.id,
+        caption: 'Members',
+        sort: { key: 'name', direction: 'asc' },
+        onSortChange() {},
+        selectable: true,
+        selectedIds: ['1'],
+      }),
+    );
+    assert.match(html, /<caption[^>]*>Members<\/caption>/);
+    assert.match(html, /aria-sort="ascending"/);
+    assert.match(html, /aria-label="Select row 1"/);
+    assert.match(html, /data-selected="true"/);
   });
 
-  it('renders a recoverable error page with caller-provided copy', () => {
-    const html = renderToStaticMarkup(React.createElement(ui.ErrorPage, {
-      title: 'Something went wrong', description: 'Try again without losing your data.', retryLabel: 'Retry', onRetry() {},
-    }));
-    assert.match(html, /role="alert"/);
-    assert.match(html, /aria-labelledby="[^"]+"/);
-    assert.match(html, /Something went wrong/);
-    assert.match(html, /Try again without losing your data\./);
-    assert.match(html, /<button[^>]*>Retry<\/button>/);
+  it('disables pagination at the edges and exposes the current page', () => {
+    const html = render(
+      React.createElement(ui.Pagination, {
+        page: 1,
+        pageCount: 3,
+        onPageChange() {},
+        previousLabel: 'Previous',
+        nextLabel: 'Next',
+        pageLabel: (page, count) => `Page ${page} of ${count}`,
+      }),
+    );
+    assert.match(html, /disabled=""/);
+    assert.match(html, /aria-current="page"/);
+    assert.match(html, /Page 1 of 3/);
+  });
+});
+
+describe('feedback', () => {
+  it('names dialogs and requires caller-provided close text', () => {
+    const html = render(
+      React.createElement(
+        ui.Dialog,
+        { open: false, title: 'Edit member', closeLabel: 'Close dialog', onClose() {} },
+        'Dialog content',
+      ),
+    );
+    assert.match(html, /aria-labelledby="neo-dialog-/);
+    assert.match(html, /Close dialog/);
+    assert.match(html, /Dialog content/);
   });
 
-  it('lets the client render its own fallback and keeps children when nothing fails', () => {
-    const shell = (text) => renderToStaticMarkup(React.createElement(ui.ErrorBoundary, {
-      fallback: ({ error }) => `fallback: ${error.message}`,
-    }, text));
-    assert.equal(shell('safe content'), 'safe content');
+  it('creates a live region for notifications', () => {
+    const html = render(
+      React.createElement(
+        ui.ToastProvider,
+        { regionLabel: 'Notifications', closeLabel: 'Dismiss' },
+        React.createElement('div', null, 'App'),
+      ),
+    );
+    assert.match(html, /role="region"/);
+    assert.match(html, /aria-live="polite"/);
+    assert.match(html, /aria-label="Notifications"/);
   });
 
-  it('keeps the skip link off-screen until focus and switches desktop/mobile navigation', async () => {
-    const css = await readFile(fileURLToPath(new URL('../packages/react/src/styles.css', import.meta.url)), 'utf8');
-    assert.match(css, /\.neo-skip-link[^\{]*\{[^}]*transform: translateY\(-200%\)/);
-    assert.match(css, /\.neo-skip-link:focus[^\{]*\{[^}]*transform: translateY\(0\)/);
-    assert.match(css, /\.neo-bottom-nav[^\{]*\{[^}]*position: fixed/);
-    assert.match(css, /@media \(min-width: 768px\)[\s\S]*?\.neo-sidebar-nav \{ display: block;/);
-    assert.match(css, /@media \(min-width: 768px\)[\s\S]*?\.neo-bottom-nav \{ display: none;/);
+  it('exposes progress and loading semantics', () => {
+    const progress = render(React.createElement(ui.Progress, { value: 40, label: 'Upload' }));
+    const loading = render(React.createElement(ui.LoadingState, { label: 'Loading members' }));
+    assert.match(progress, /role="progressbar"/);
+    assert.match(progress, /aria-valuenow="40"/);
+    assert.match(loading, /aria-busy="true"/);
+  });
+});
+
+describe('tokens contract', () => {
+  it('defines every public token and both themes', async () => {
+    const css = await readFile(
+      fileURLToPath(new URL('../packages/tokens/src/tokens.css', import.meta.url)),
+      'utf8',
+    );
+    for (const token of tokens.neoTokens) {
+      assert.match(css, new RegExp(`--neo-${token}:`), `missing token --neo-${token}`);
+    }
+    assert.match(css, /\[data-theme="dark"\]/);
+    assert.match(css, /\[data-density="compact"\]/);
+    assert.match(css, /--neo-control-height: 44px/);
+  });
+
+  it('keeps focus, reduced motion and component tokens in the stylesheet', async () => {
+    const css = await readFile(
+      fileURLToPath(new URL('../packages/react/src/styles.css', import.meta.url)),
+      'utf8',
+    );
+    assert.match(css, /:focus-visible/);
+    assert.match(css, /prefers-reduced-motion/);
+    assert.match(css, /\.neo-checkbox[^\{]*\{[^}]*min-height: var\(--neo-control-height\)/);
+    assert.match(css, /\.neo-button--primary/);
+    assert.match(css, /\.neo-table__sort/);
+  });
+
+  it('keeps package versions aligned', async () => {
+    const root = JSON.parse(
+      await readFile(fileURLToPath(new URL('../package.json', import.meta.url)), 'utf8'),
+    );
+    const tokensPkg = JSON.parse(
+      await readFile(fileURLToPath(new URL('../packages/tokens/package.json', import.meta.url)), 'utf8'),
+    );
+    const reactPkg = JSON.parse(
+      await readFile(fileURLToPath(new URL('../packages/react/package.json', import.meta.url)), 'utf8'),
+    );
+    assert.equal(root.version, tokensPkg.version);
+    assert.equal(root.version, reactPkg.version);
   });
 });
