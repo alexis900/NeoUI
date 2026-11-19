@@ -37,6 +37,7 @@ export const neoTokens = [
   'text-inverse',
   'border-default',
   'border-strong',
+  'border-control',
   'border-focus',
   'control-height',
   'control-bg',
