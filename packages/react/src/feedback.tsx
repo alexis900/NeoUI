@@ -105,15 +105,31 @@ function ToastItem({
   closeLabel: string;
   onDismiss: (id: string) => void;
 }) {
+  const [paused, setPaused] = useState(false);
+  const remaining = useRef(toast.duration ?? 0);
+  const startedAt = useRef(0);
+
   useEffect(() => {
-    if (!toast.duration || toast.duration <= 0) return;
-    const timer = window.setTimeout(() => onDismiss(toast.id), toast.duration);
-    return () => window.clearTimeout(timer);
-  }, [toast.duration, toast.id, onDismiss]);
+    if (!toast.duration || toast.duration <= 0 || paused) return;
+    startedAt.current = Date.now();
+    const timer = window.setTimeout(() => onDismiss(toast.id), remaining.current);
+    return () => {
+      window.clearTimeout(timer);
+      remaining.current = Math.max(0, remaining.current - (Date.now() - startedAt.current));
+    };
+  }, [toast.duration, toast.id, onDismiss, paused]);
 
   const tone = toast.tone ?? 'info';
   return (
-    <div className={classes('neo-toast', `neo-toast--${tone}`)} role={tone === 'error' ? 'alert' : 'status'}>
+    <div
+      className={classes('neo-toast', `neo-toast--${tone}`)}
+      role={tone === 'error' ? 'alert' : 'status'}
+      data-paused={paused || undefined}
+      onMouseEnter={() => setPaused(true)}
+      onMouseLeave={() => setPaused(false)}
+      onFocus={() => setPaused(true)}
+      onBlur={() => setPaused(false)}
+    >
       <div className="neo-toast__content">
         <div className="neo-toast__title">{toast.title}</div>
         {toast.description ? <div className="neo-toast__description">{toast.description}</div> : null}
