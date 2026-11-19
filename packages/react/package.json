@@ -7,7 +7,7 @@
     "./src/styles.css"
   ],
   "peerDependencies": {
-    "@neoui/core": "0.1.0",
+    "@neoui/tokens": "0.1.0",
     "react": ">=19 <20"
   },
   "exports": {
@@ -18,15 +18,15 @@
     },
     "./styles.css": "./src/styles.css"
   },
+  "files": [
+    "dist",
+    "src/styles.css",
+    "README.md"
+  ],
   "scripts": {
     "build": "tsc -b"
   },
-  "files": [
-    "dist",
-    "src/**/*.css",
-    "README.md"
-  ],
   "devDependencies": {
-    "@neoui/core": "0.1.0"
+    "@neoui/tokens": "workspace:*"
   }
 }

@@ -1,17 +1,56 @@
 # NeoUI
 
-NeoUI is the shared UI framework for Neo applications. It owns generic visual tokens, React controls, and accessibility behavior. Applications own their routes, product workflows, API clients, authorization, persistence, and translated copy.
+NeoUI es la biblioteca de interfaz compartida del ecosistema Neo. Es código de build-time, no un servicio: no contiene rutas, clientes de API, autenticación, autorización, persistencia ni textos de producto.
 
-## Packages
+**Estado:** 0.1.0, reescritura desde cero. La versión anterior está archivada en el tag `archive/0.1.0`.
 
-- `@neoui/core`: framework-neutral semantic design tokens and theme/density contracts. It has no React dependency.
-- `@neoui/react`: typed React controls. React is a peer dependency; all user-facing text is supplied by the consuming application.
+## Paquetes
 
-The CSS is explicit: import `@neoui/core/tokens.css` once, and import `@neoui/react/styles.css` when using the controls. Set `data-theme="dark"` for the dark theme and `data-neo-density="compact"` or `comfortable` on a container for density.
+| Paquete | Contenido |
+|---|---|
+| `@neoui/tokens` | Tokens CSS en tres capas y contrato TypeScript, sin React |
+| `@neoui/react` | Componentes React accesibles y estilos |
 
-## Development
+## Uso
 
-Requires Node.js 22 and pnpm 11.
+```ts
+import '@neoui/tokens/tokens.css';
+import '@neoui/react/styles.css';
+import { AppShell, Button, Table } from '@neoui/react';
+```
+
+Tema oscuro y densidad:
+
+```html
+<html data-theme="dark">
+  <body>
+    <div data-density="compact">...</div>
+  </body>
+</html>
+```
+
+La aplicación decide y persiste el tema. NeoUI no escribe en `localStorage` ni asume preferencias.
+
+## Componentes
+
+- **Layout:** `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `PageHeader`, `Card`, `Stack`, `Grid`, `SkipLink`.
+- **Formularios:** `Button`, `IconButton`, `TextField`, `TextAreaField`, `SelectField`, `Checkbox`, `RadioGroup`, `Switch`, `SearchField`, `PasswordField`, `Fieldset`, `FormActions`.
+- **Datos:** `Table`, `DataTable`, `Pagination`, `Badge`, `Tag`, `Avatar`, `DescriptionList`, `EmptyState`.
+- **Feedback:** `Alert`, `ToastProvider`, `useToast`, `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Spinner`, `Skeleton`, `LoadingState`, `Progress`.
+- **Navegación:** `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`.
+- **Utilidad:** `VisuallyHidden`.
+
+## Contrato
+
+- Estado relevante controlado (`open`, `sort`, `activeId`, `selectedIds`).
+- Sin router, fetching, estado de servidor ni i18n.
+- Toda copia visible llega por props.
+- Accesibilidad: nombres ARIA, foco gestionado, teclado, `aria-live` y contraste AA.
+- Clases CSS `neo-*`; sin CSS-in-JS.
+
+## Desarrollo
+
+Requiere Node.js 22 o superior y pnpm 11.
 
 ```sh
 pnpm install --frozen-lockfile
@@ -19,14 +58,27 @@ pnpm build
 pnpm test
 ```
 
-## Consume from another private application
+`pnpm check` ejecuta build y tests.
 
-Pin NeoUI as a Git submodule so each application records the exact framework revision it uses:
+## Consumo desde una aplicación
+
+Fijar el repositorio como submódulo en un tag revisado:
 
 ```sh
 git submodule add https://github.com/alexis900/NeoUI.git vendor/neoui
 ```
 
-Add `"vendor/neoui/packages/*"` to the consumer's npm `workspaces`, add `@neoui/core` and `@neoui/react` at the matching version to its dependencies, then run `npm install`. Before building the app, compile the pinned source from the consumer root with `tsc -b vendor/neoui/packages/core vendor/neoui/packages/react`; include that command in the app's build script. Import the CSS paths listed above. Upgrade by checking out a reviewed NeoUI tag in `vendor/neoui` and committing the updated submodule pointer.
+Añadir `vendor/neoui/packages/*` a los workspaces, declarar `@neoui/tokens` y `@neoui/react` en las dependencias con la misma versión y compilar desde fuente antes del build de la aplicación:
 
-NeoUI remains private and unpublished. This repository is the framework source of truth; product applications must not fork or edit the package source locally.
+```sh
+tsc -b vendor/neoui/packages/tokens vendor/neoui/packages/react
+```
+
+Actualizar NeoUI es un PR propio con sus pruebas. No se edita el código del submódulo desde la aplicación.
+
+## Reglas
+
+- No se añaden componentes sin una necesidad real de un consumidor.
+- Un token nuevo actualiza `neoTokens`, `tokens.css` y el test de contrato.
+- Los cambios incompatibles suben la versión menor mientras sea 0.x.
+- NeoUI no depende de NeoID ni de otros productos Neo.

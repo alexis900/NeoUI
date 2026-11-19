@@ -1,0 +1,171 @@
+/*
+ * NeoUI tokens.
+ * Layer 1: primitives (private).
+ * Layer 2: semantic tokens (public contract, see src/index.ts).
+ * Layer 3: component tokens (defined next to each component).
+ */
+
+:root {
+  color-scheme: light;
+
+  /* Primitives: green */
+  --neo-primitive-green-50: #e4f1ed;
+  --neo-primitive-green-100: #cfe7df;
+  --neo-primitive-green-600: #1d7a63;
+  --neo-primitive-green-700: #176b58;
+  --neo-primitive-green-800: #0f5143;
+  --neo-primitive-green-900: #0b3b31;
+
+  /* Primitives: neutrals */
+  --neo-primitive-white: #ffffff;
+  --neo-primitive-neutral-25: #f6f8f7;
+  --neo-primitive-neutral-50: #edf3f0;
+  --neo-primitive-neutral-100: #d8e2dd;
+  --neo-primitive-neutral-300: #91b3a6;
+  --neo-primitive-neutral-500: #5a6c64;
+  --neo-primitive-neutral-700: #3f514a;
+  --neo-primitive-neutral-900: #111a17;
+  --neo-primitive-ink: #0e1512;
+
+  /* Primitives: feedback */
+  --neo-primitive-green-feedback: #146c43;
+  --neo-primitive-green-feedback-soft: #e3f3ea;
+  --neo-primitive-amber: #8a5300;
+  --neo-primitive-amber-soft: #fdf1dc;
+  --neo-primitive-red: #b3261e;
+  --neo-primitive-red-soft: #fbe7e5;
+  --neo-primitive-blue: #1f5fa8;
+  --neo-primitive-blue-soft: #e6effa;
+
+  /* Semantic: color */
+  --neo-color-accent: var(--neo-primitive-green-700);
+  --neo-color-accent-hover: var(--neo-primitive-green-800);
+  --neo-color-accent-contrast: var(--neo-primitive-white);
+  --neo-color-accent-subtle: var(--neo-primitive-green-50);
+  --neo-color-success: var(--neo-primitive-green-feedback);
+  --neo-color-success-subtle: var(--neo-primitive-green-feedback-soft);
+  --neo-color-warning: var(--neo-primitive-amber);
+  --neo-color-warning-subtle: var(--neo-primitive-amber-soft);
+  --neo-color-danger: var(--neo-primitive-red);
+  --neo-color-danger-subtle: var(--neo-primitive-red-soft);
+  --neo-color-info: var(--neo-primitive-blue);
+  --neo-color-info-subtle: var(--neo-primitive-blue-soft);
+
+  /* Semantic: surfaces */
+  --neo-surface-canvas: var(--neo-primitive-neutral-25);
+  --neo-surface-raised: var(--neo-primitive-white);
+  --neo-surface-muted: var(--neo-primitive-neutral-50);
+  --neo-surface-inverse: var(--neo-primitive-ink);
+
+  /* Semantic: text */
+  --neo-text-primary: var(--neo-primitive-neutral-900);
+  --neo-text-secondary: var(--neo-primitive-neutral-700);
+  --neo-text-muted: var(--neo-primitive-neutral-500);
+  --neo-text-inverse: #f2f7f4;
+
+  /* Semantic: borders */
+  --neo-border-default: var(--neo-primitive-neutral-100);
+  --neo-border-strong: var(--neo-primitive-neutral-300);
+  --neo-border-focus: var(--neo-primitive-green-700);
+
+  /* Controls */
+  --neo-control-height: 44px;
+  --neo-control-bg: var(--neo-surface-raised);
+  --neo-control-border: var(--neo-border-strong);
+  --neo-control-radius: var(--neo-radius-md);
+  --neo-control-padding-x: 14px;
+
+  /* Spacing */
+  --neo-space-1: 4px;
+  --neo-space-2: 8px;
+  --neo-space-3: 12px;
+  --neo-space-4: 16px;
+  --neo-space-6: 24px;
+  --neo-space-8: 32px;
+  --neo-space-12: 48px;
+
+  /* Radii */
+  --neo-radius-sm: 6px;
+  --neo-radius-md: 10px;
+  --neo-radius-lg: 14px;
+  --neo-radius-xl: 18px;
+
+  /* Elevation */
+  --neo-shadow-sm: 0 1px 2px rgba(17, 26, 23, 0.06), 0 2px 8px rgba(17, 26, 23, 0.05);
+  --neo-shadow-md: 0 4px 12px rgba(17, 26, 23, 0.09), 0 12px 28px rgba(17, 26, 23, 0.07);
+  --neo-shadow-lg: 0 12px 32px rgba(17, 26, 23, 0.14), 0 24px 56px rgba(17, 26, 23, 0.10);
+
+  /* Motion */
+  --neo-motion-fast: 120ms ease;
+  --neo-motion-normal: 180ms ease;
+
+  /* Focus */
+  --neo-focus-ring: 0 0 0 3px rgba(23, 107, 88, 0.32);
+
+  /* Typography */
+  --neo-font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --neo-font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+  --neo-font-size-xs: 12px;
+  --neo-font-size-sm: 13px;
+  --neo-font-size-md: 15px;
+  --neo-font-size-lg: 18px;
+  --neo-font-size-xl: 22px;
+  --neo-line-height-tight: 1.25;
+  --neo-line-height-normal: 1.5;
+
+  /* Layers */
+  --neo-z-overlay: 40;
+  --neo-z-toast: 60;
+}
+
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --neo-color-accent: #4fb79b;
+  --neo-color-accent-hover: #6ac9ae;
+  --neo-color-accent-contrast: #06110d;
+  --neo-color-accent-subtle: #13251f;
+  --neo-color-success: #7ddcae;
+  --neo-color-success-subtle: #10251c;
+  --neo-color-warning: #f0c36b;
+  --neo-color-warning-subtle: #2a2113;
+  --neo-color-danger: #ffb4ab;
+  --neo-color-danger-subtle: #2b1715;
+  --neo-color-info: #9cc7ff;
+  --neo-color-info-subtle: #142234;
+
+  --neo-surface-canvas: #0e1512;
+  --neo-surface-raised: #16201c;
+  --neo-surface-muted: #1b2823;
+  --neo-surface-inverse: #f2f7f4;
+
+  --neo-text-primary: #e6f0eb;
+  --neo-text-secondary: #b6cbc2;
+  --neo-text-muted: #8fa79d;
+  --neo-text-inverse: #0e1512;
+
+  --neo-border-default: #2a3a34;
+  --neo-border-strong: #3f5b51;
+  --neo-border-focus: #4fb79b;
+
+  --neo-control-bg: var(--neo-surface-raised);
+  --neo-control-border: var(--neo-border-strong);
+
+  --neo-shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.30), 0 2px 8px rgba(0, 0, 0, 0.22);
+  --neo-shadow-md: 0 4px 12px rgba(0, 0, 0, 0.34), 0 12px 28px rgba(0, 0, 0, 0.26);
+  --neo-shadow-lg: 0 12px 32px rgba(0, 0, 0, 0.42), 0 24px 56px rgba(0, 0, 0, 0.32);
+
+  --neo-focus-ring: 0 0 0 3px rgba(79, 183, 155, 0.42);
+}
+
+[data-density="compact"] {
+  --neo-control-height: 36px;
+  --neo-control-padding-x: 10px;
+  --neo-space-3: 8px;
+  --neo-space-4: 12px;
+  --neo-space-6: 18px;
+}
+
+[data-density="comfortable"] {
+  --neo-control-height: 44px;
+}
