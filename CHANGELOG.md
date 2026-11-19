@@ -11,7 +11,10 @@
 - `Table`/`DataTable`, paginación, badges y descripción.
 - `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `ToastProvider`, estados de carga y progreso.
 - `Breadcrumb`, `Tabs`, `Menu` y `MenuItem`.
+- Catálogo ejecutable en `catalog/` y build estático en `dist-catalog/`.
 - Tests de contrato de tokens, semántica y accesibilidad estática.
+- Verificación automática de contraste AA sobre los tokens en ambos temas.
+- Prueba de axe sobre el catálogo completo: sin violaciones críticas ni serias.
 
 ### Removed
 
