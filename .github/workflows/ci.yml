@@ -16,3 +16,15 @@ jobs:
           cache: pnpm
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
+
+  visual:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Render the catalog in the pinned Playwright image
+        run: |
+          docker run --rm --ipc=host \
+            -v "$PWD:/work" -w /work \
+            -e CI=true \
+            mcr.microsoft.com/playwright:v1.65.1-jammy \
+            bash -lc "npm i -g pnpm@11.25.0 && pnpm install --frozen-lockfile && pnpm catalog:build && pnpm test:visual"

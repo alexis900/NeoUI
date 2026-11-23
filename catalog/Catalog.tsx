@@ -40,6 +40,7 @@ import {
   Tooltip,
   useToast,
 } from '../packages/react/src/index.js';
+import { reference } from './reference.js';
 
 type Member = { id: string; name: string; role: string; status: string };
 
@@ -259,6 +260,38 @@ export function Catalog() {
             description="Create a group to assign permissions to several members at once."
             action={<Button>Create group</Button>}
           />
+
+          <Card>
+            <Stack gap={4}>
+              <div>
+                <h2>Component reference</h2>
+                <p>
+                  Props, keyboard behavior and states for every export. The interactive examples above are the
+                  visual contract; this list is the behavioral one.
+                </p>
+              </div>
+              {reference.map((group) => (
+                <section key={group.title}>
+                  <h3>{group.title}</h3>
+                  <Stack gap={2}>
+                    {group.entries.map((entry) => (
+                      <details key={entry.name}>
+                        <summary>{entry.name}</summary>
+                        <p>{entry.summary}</p>
+                        <DescriptionList
+                          items={[
+                            { term: 'Props', description: entry.props },
+                            { term: 'Keyboard', description: entry.keyboard },
+                            { term: 'States', description: entry.states },
+                          ]}
+                        />
+                      </details>
+                    ))}
+                  </Stack>
+                </section>
+              ))}
+            </Stack>
+          </Card>
         </Stack>
 
         <Dialog
