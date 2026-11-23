@@ -129,7 +129,11 @@ export function Table<T>({
               const id = getRowId(row);
               const isSelected = selected.has(id);
               return (
-                <tr key={id} data-selected={isSelected || undefined}>
+                <tr
+                  key={id}
+                  data-selected={isSelected || undefined}
+                  aria-selected={selectable ? isSelected : undefined}
+                >
                   {selectable ? (
                     <td className="neo-table__select">
                       <input
