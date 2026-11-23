@@ -176,6 +176,7 @@ describe('data', () => {
     assert.match(html, /<caption[^>]*>Members<\/caption>/);
     assert.match(html, /aria-sort="ascending"/);
     assert.match(html, /aria-label="Select row 1"/);
+    assert.match(html, /aria-selected="true"/);
     assert.match(html, /data-selected="true"/);
   });
 
