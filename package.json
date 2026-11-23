@@ -16,9 +16,12 @@
     "catalog:build": "vite build --config catalog/vite.config.ts",
     "catalog:check": "tsc -p catalog/tsconfig.json",
     "test": "node --test \"test/**/*.test.mjs\"",
-    "check": "pnpm build && pnpm catalog:check && pnpm catalog:build && pnpm test"
+    "check": "pnpm build && pnpm catalog:check && pnpm catalog:build && pnpm test",
+    "test:visual": "playwright test",
+    "test:visual:update": "playwright test --update-snapshots"
   },
   "devDependencies": {
+    "@playwright/test": "1.65.1",
     "@types/node": "^26.6.6",
     "@types/react": "^19.2.0",
     "@types/react-dom": "^19.2.0",
