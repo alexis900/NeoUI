@@ -51,6 +51,12 @@ pnpm catalog:build  # build estático en dist-catalog/
 
 El catálogo es también el sujeto de las pruebas de accesibilidad: `test/a11y.test.mjs` lo renderiza en jsdom y ejecuta axe sobre la página completa.
 
+Incluye una referencia viva con props, teclado y estados de todos los componentes exportados (`catalog/reference.ts`).
+
+### Regresión visual
+
+Tres capturas del catálogo completo —claro, oscuro y compacto— se comparan en CI dentro de una imagen fija de Playwright. El umbral es 0,1 % de píxeles distintos con delta de color 0,15 y está documentado, junto al comando de actualización, en [test/visual/README.md](test/visual/README.md).
+
 ## Contrato
 
 - Estado relevante controlado (`open`, `sort`, `activeId`, `selectedIds`).
