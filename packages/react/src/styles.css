@@ -971,6 +971,12 @@
   flex-direction: column;
 }
 
+/* A modal owns the viewport: never scroll the page behind it. */
+html:has(dialog[open]),
+body:has(dialog[open]) {
+  overflow: hidden;
+}
+
 .neo-dialog__header,
 .neo-dialog__footer {
   flex-shrink: 0;
