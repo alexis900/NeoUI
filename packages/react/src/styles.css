@@ -956,12 +956,29 @@
 
 .neo-dialog {
   width: min(560px, calc(100vw - 32px));
+  max-height: min(90vh, 720px);
   padding: 0;
   border: 1px solid var(--neo-border-default);
   border-radius: var(--neo-radius-lg);
   background: var(--neo-surface-raised);
   color: var(--neo-text-primary);
   box-shadow: var(--neo-shadow-lg);
+  overflow: hidden;
+}
+
+.neo-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.neo-dialog__header,
+.neo-dialog__footer {
+  flex-shrink: 0;
+}
+
+.neo-dialog__body {
+  min-height: 0;
+  overflow-y: auto;
 }
 
 .neo-dialog--sm { width: min(420px, calc(100vw - 32px)); }
