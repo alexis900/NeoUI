@@ -67,7 +67,7 @@ Tres capturas del catálogo completo —claro, oscuro y compacto— se comparan 
 
 ## Desarrollo
 
-Requiere Node.js 22 o superior y pnpm 11.
+Requiere Node.js 24 o superior y pnpm 11.
 
 ```sh
 pnpm install --frozen-lockfile
