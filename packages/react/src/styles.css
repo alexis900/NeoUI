@@ -136,7 +136,6 @@
   display: flex;
   flex-direction: column;
   gap: var(--neo-space-1);
-  width: 100%;
   min-width: 0;
   margin: 0;
   padding: 0;
@@ -594,6 +593,12 @@
 
 .neo-stack--column { flex-direction: column; }
 .neo-stack--row { flex-direction: row; flex-wrap: wrap; }
+
+/* Fields placed side by side share the available width equally. */
+.neo-stack--row > .neo-field {
+  flex: 1 1 0;
+  width: auto;
+}
 .neo-stack--gap-1 { gap: var(--neo-space-1); }
 .neo-stack--gap-2 { gap: var(--neo-space-2); }
 .neo-stack--gap-3 { gap: var(--neo-space-3); }
