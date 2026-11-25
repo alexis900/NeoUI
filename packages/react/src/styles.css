@@ -956,7 +956,6 @@
 
 .neo-dialog {
   width: min(560px, calc(100vw - 32px));
-  max-height: min(90vh, 720px);
   padding: 0;
   border: 1px solid var(--neo-border-default);
   border-radius: var(--neo-radius-lg);
