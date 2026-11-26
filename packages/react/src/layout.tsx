@@ -258,6 +258,72 @@ export function Card({ className, children, ...props }: HTMLAttributes<HTMLEleme
   );
 }
 
+export function Disclosure({
+  title,
+  description,
+  children,
+  className,
+  open: controlledOpen,
+  defaultOpen = false,
+  onOpenChange,
+}: {
+  title: ReactNode;
+  description?: ReactNode;
+  children: ReactNode;
+  className?: string;
+  /** Controlled open state. Omit for uncontrolled use. */
+  open?: boolean;
+  defaultOpen?: boolean;
+  onOpenChange?: (open: boolean) => void;
+}) {
+  const generated = useId();
+  const [internalOpen, setInternalOpen] = useState(defaultOpen);
+  const open = controlledOpen ?? internalOpen;
+  const triggerId = `neo-disclosure-trigger-${generated}`;
+  const contentId = `neo-disclosure-content-${generated}`;
+
+  function toggle() {
+    const next = !open;
+    if (controlledOpen === undefined) setInternalOpen(next);
+    onOpenChange?.(next);
+  }
+
+  return (
+    <section className={classes('neo-disclosure', className)} data-open={open ? '' : undefined}>
+      <h2 className="neo-disclosure__heading">
+        <button
+          type="button"
+          id={triggerId}
+          className="neo-disclosure__trigger"
+          aria-expanded={open}
+          aria-controls={contentId}
+          onClick={toggle}
+        >
+          <span className="neo-disclosure__text">
+            <span className="neo-disclosure__title">{title}</span>
+            {description ? (
+              <span className="neo-disclosure__description">{description}</span>
+            ) : null}
+          </span>
+          <span className="neo-disclosure__chevron" aria-hidden="true">
+            ▾
+          </span>
+        </button>
+      </h2>
+      {open ? (
+        <div
+          className="neo-disclosure__content"
+          id={contentId}
+          role="region"
+          aria-labelledby={triggerId}
+        >
+          {children}
+        </div>
+      ) : null}
+    </section>
+  );
+}
+
 export function Stack({
   children,
   gap = 4,

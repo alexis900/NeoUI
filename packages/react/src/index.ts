@@ -18,6 +18,7 @@ export type { PasswordFieldProps, RadioGroupProps, RadioOption, SwitchProps } fr
 export {
   AppShell,
   Card,
+  Disclosure,
   Grid,
   Header,
   PageHeader,
