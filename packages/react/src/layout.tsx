@@ -102,17 +102,56 @@ export function Sidebar({ children, label, footer, className }: SidebarProps) {
   );
 }
 
-export function SidebarGroup({ label, children, className }: { label: ReactNode; children: ReactNode; className?: string }) {
+export function SidebarGroup({
+  label,
+  children,
+  className,
+  collapsible = false,
+  defaultOpen = true,
+}: {
+  label: ReactNode;
+  children: ReactNode;
+  className?: string;
+  collapsible?: boolean;
+  defaultOpen?: boolean;
+}) {
   const generated = useId();
   const labelId = `neo-sidebar-group-${generated}`;
+  const listId = `neo-sidebar-list-${generated}`;
+  const [open, setOpen] = useState(defaultOpen);
+
+  if (!collapsible) {
+    return (
+      <div className={classes('neo-sidebar__group', className)}>
+        <div className="neo-sidebar__group-label" id={labelId}>
+          {label}
+        </div>
+        <ul className="neo-sidebar__list" aria-labelledby={labelId}>
+          {children}
+        </ul>
+      </div>
+    );
+  }
+
   return (
     <div className={classes('neo-sidebar__group', className)}>
-      <div className="neo-sidebar__group-label" id={labelId}>
-        {label}
-      </div>
-      <ul className="neo-sidebar__list" aria-labelledby={labelId}>
-        {children}
-      </ul>
+      <button
+        type="button"
+        className="neo-sidebar__group-toggle"
+        aria-expanded={open}
+        aria-controls={listId}
+        onClick={() => setOpen((value) => !value)}
+      >
+        <span id={labelId}>{label}</span>
+        <span className="neo-sidebar__chevron" aria-hidden="true">
+          ▾
+        </span>
+      </button>
+      {open ? (
+        <ul className="neo-sidebar__list" id={listId} aria-labelledby={labelId}>
+          {children}
+        </ul>
+      ) : null}
     </div>
   );
 }
