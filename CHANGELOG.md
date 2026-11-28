@@ -24,3 +24,10 @@
 ### Removed
 
 - Paquete `@neoui/core` anterior, sustituido por `@neoui/tokens`.
+
+## [0.1.7] - 2026-11-28
+
+### Changed
+
+- Licencia del repositorio fijada como Apache-2.0.
+- Versiones de los paquetes sincronizadas en 0.1.7.
