@@ -19,7 +19,7 @@ pnpm catalog:build
 pnpm test
 ```
 
-Keep both package versions at `0.1.0` until the release policy says otherwise. Consumers pin a reviewed tag through a Git submodule and compile from source.
+Keep both package versions in sync; bump them together for a release. Consumers pin a reviewed tag through a Git submodule and compile from source.
 
 ## Boundaries
 
@@ -74,3 +74,7 @@ Keep both package versions at `0.1.0` until the release policy says otherwise. C
 - State the consumer need, the component or token affected, and the accessibility impact.
 - Include tests and, when visual behavior changes, screenshots in light and dark themes.
 - Update the README or package README when the public API changes.
+
+## Licencia
+
+NeoUI se distribuye bajo Apache-2.0. No se incorpora código con una licencia incompatible; las dependencias conservan la suya.

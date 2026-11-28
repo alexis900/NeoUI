@@ -2,7 +2,7 @@
 
 NeoUI es la biblioteca de interfaz compartida del ecosistema Neo. Es código de build-time, no un servicio: no contiene rutas, clientes de API, autenticación, autorización, persistencia ni textos de producto.
 
-**Estado:** 0.1.0, reescritura desde cero. La versión anterior está archivada en el tag `archive/0.1.0`.
+**Estado:** 0.1.7, reescritura desde cero. La versión anterior está archivada en el tag `archive/0.1.0`.
 
 ## Paquetes
 
@@ -99,3 +99,7 @@ Actualizar NeoUI es un PR propio con sus pruebas. No se edita el código del sub
 - Un token nuevo actualiza `neoTokens`, `tokens.css` y el test de contrato.
 - Los cambios incompatibles suben la versión menor mientras sea 0.x.
 - NeoUI no depende de NeoID ni de otros productos Neo.
+
+## Licencia
+
+Apache License 2.0. Consulta [LICENSE](LICENSE). Las dependencias conservan sus licencias.
