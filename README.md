@@ -100,6 +100,10 @@ Actualizar NeoUI es un PR propio con sus pruebas. No se edita el código del sub
 - Los cambios incompatibles suben la versión menor mientras sea 0.x.
 - NeoUI no depende de NeoID ni de otros productos Neo.
 
+## Seguridad
+
+Para reportar una vulnerabilidad, consulta [SECURITY.md](SECURITY.md). No abras una issue pública.
+
 ## Licencia
 
 Apache License 2.0. Consulta [LICENSE](LICENSE). Las dependencias conservan sus licencias.
