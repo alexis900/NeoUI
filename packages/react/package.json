@@ -1,6 +1,6 @@
 {
   "name": "@neoui/react",
-  "version": "0.1.7",
+  "version": "0.2.0",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -8,7 +8,7 @@
     "./src/styles.css"
   ],
   "peerDependencies": {
-    "@neoui/tokens": "0.1.7",
+    "@neoui/tokens": "0.2.0",
     "react": ">=19 <20"
   },
   "exports": {

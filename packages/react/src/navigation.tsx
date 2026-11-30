@@ -1,4 +1,13 @@
-import { useEffect, useId, useRef, useState, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from 'react';
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useId,
+  useRef,
+  useState,
+  type KeyboardEvent as ReactKeyboardEvent,
+  type ReactNode,
+} from 'react';
 import { classes } from './utils.js';
 
 export function Breadcrumb({
@@ -102,12 +111,15 @@ export function Tabs({
   );
 }
 
+const MenuCloseContext = createContext<(() => void) | null>(null);
+
 export function Menu({
   label,
   triggerLabel,
   children,
   align = 'start',
   className,
+  defaultOpen = false,
 }: {
   /** Visible trigger content. */
   label: ReactNode;
@@ -116,8 +128,10 @@ export function Menu({
   children: ReactNode;
   align?: 'start' | 'end';
   className?: string;
+  /** Initial panel state. The component remains uncontrolled afterwards. */
+  defaultOpen?: boolean;
 }) {
-  const [open, setOpen] = useState(false);
+  const [open, setOpen] = useState(defaultOpen);
   const containerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -153,7 +167,9 @@ export function Menu({
       </button>
       {open ? (
         <div className={classes('neo-menu__panel', `neo-menu__panel--${align}`)} role="menu">
-          {children}
+          <MenuCloseContext.Provider value={() => setOpen(false)}>
+            {children}
+          </MenuCloseContext.Provider>
         </div>
       ) : null}
     </div>
@@ -171,13 +187,17 @@ export function MenuItem({
   danger?: boolean;
   disabled?: boolean;
 }) {
+  const closeMenu = useContext(MenuCloseContext);
   return (
     <button
       type="button"
       role="menuitem"
       className={classes('neo-menu__item', danger && 'neo-menu__item--danger')}
       disabled={disabled}
-      onClick={onSelect}
+      onClick={() => {
+        onSelect?.();
+        closeMenu?.();
+      }}
     >
       {children}
     </button>

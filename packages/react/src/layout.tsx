@@ -211,6 +211,32 @@ export type HeaderProps = {
   className?: string;
 };
 
+export type BrandProps = {
+  /** Product name. */
+  name: string;
+  /** Optional one-line descriptor. */
+  tagline?: string;
+  /** Mark content; defaults to the first letter of `name`. */
+  mark?: ReactNode;
+  className?: string;
+};
+
+/** Product lockup used in a `Header`: mark, name and optional tagline. */
+export function Brand({ name, tagline, mark, className }: BrandProps) {
+  const initial = name.trim().charAt(0).toUpperCase() || '?';
+  return (
+    <div className={classes('neo-brand', className)}>
+      <span className="neo-brand__mark" aria-hidden="true">
+        {mark ?? initial}
+      </span>
+      <span className="neo-brand__text">
+        <span className="neo-brand__name">{name}</span>
+        {tagline ? <span className="neo-brand__tagline">{tagline}</span> : null}
+      </span>
+    </div>
+  );
+}
+
 export function Header({ breadcrumb, organization, search, actions, user, children, className }: HeaderProps) {
   return (
     <header className={classes('neo-header', className)}>

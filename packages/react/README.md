@@ -14,14 +14,15 @@ Toda copia visible se pasa por props. El estado relevante es controlado por la a
 
 ## Componentes
 
-- Layout: `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `PageHeader`, `Card`, `Stack`, `Grid`.
+- Layout: `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `Brand`, `PageHeader`, `Card`, `Stack`, `Grid`.
 - Formularios: `Button`, `IconButton`, `TextField`, `TextAreaField`, `SelectField`, `Checkbox`, `RadioGroup`, `Switch`, `SearchField`, `PasswordField`, `Fieldset`, `FormActions`.
 - Datos: `Table`, `DataTable`, `Pagination`, `Badge`, `Tag`, `Avatar`, `DescriptionList`, `EmptyState`.
 - Feedback: `Alert`, `ToastProvider`, `useToast`, `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Spinner`, `Skeleton`, `LoadingState`, `Progress`.
-- Navegación: `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`.
+- Navegación: `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`, `AccountMenu`.
+- Cuenta: `ProfileSummary` con detalles, permisos y aviso opcional.
 - Utilidad: `VisuallyHidden`, `SkipLink`.
 
-`Menu` acepta `triggerLabel` cuando el disparador no tiene texto visible (por ejemplo, un avatar).
+`Menu` acepta `triggerLabel` cuando el disparador no tiene texto visible (por ejemplo, un avatar) y cierra el panel al activar un elemento. `AccountMenu` compone avatar, nombre, correo y acciones de sesión; todo el texto llega por props.
 
 ## Accesibilidad
 

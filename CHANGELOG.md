@@ -4,6 +4,10 @@
 
 ### Added
 
+- `Brand`: lockup de producto (marca, nombre y tagline) para cabeceras.
+- `AccountMenu`: disparador de cuenta con avatar, nombre, correo, configuración, proveedor y cierre de sesión; avatar solo en pantallas estrechas.
+- `ProfileSummary`: detalles, permisos y aviso de solo lectura para páginas de cuenta.
+- `@neoui/tokens/theme-export`: lectura de `tokens.css` y exportación de tema a CSS o JSON, con CLI `export-theme`.
 - Reescritura desde cero de NeoUI 0.1.0.
 - `@neoui/tokens` con capas primitiva, semántica y de control, tema claro/oscuro y densidad.
 - Layout: `AppShell`, `Sidebar`, `Header`, `PageHeader`, `Card`, `Stack`, `Grid`, `SkipLink`.
@@ -18,6 +22,7 @@
 
 ### Fixed
 
+- Los elementos de `Menu` cierran el panel al activarse.
 - Los toasts pausan su temporizador al enfocar o pasar el ratón y lo reanudan con el tiempo restante.
 - `Menu` exige nombre accesible cuando el disparador es solo un icono o avatar.
 

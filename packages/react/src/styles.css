@@ -563,6 +563,53 @@
   min-width: 0;
 }
 
+.neo-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--neo-space-2);
+  min-width: 0;
+  font-family: var(--neo-font-sans);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.neo-brand__mark {
+  display: inline-grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: var(--neo-radius-md);
+  background: var(--neo-color-accent);
+  color: var(--neo-color-accent-contrast);
+  font-size: var(--neo-font-size-sm);
+  font-weight: 700;
+}
+
+.neo-brand__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+}
+
+.neo-brand__name {
+  overflow: hidden;
+  color: var(--neo-text-primary);
+  font-size: var(--neo-font-size-md);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.neo-brand__tagline {
+  overflow: hidden;
+  color: var(--neo-text-muted);
+  font-size: 0.75rem;
+  font-weight: 400;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
 .neo-header__spacer {
   flex: 1;
 }
@@ -1400,6 +1447,86 @@ body:has(dialog[open]) {
 .neo-menu__item:disabled {
   opacity: 0.5;
   cursor: not-allowed;
+}
+
+.neo-account-menu__trigger {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--neo-space-2);
+  min-width: 0;
+}
+
+.neo-account-menu__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  line-height: 1.15;
+  text-align: left;
+}
+
+.neo-account-menu__text strong {
+  overflow: hidden;
+  font-size: var(--neo-font-size-sm);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.neo-account-menu__text small {
+  overflow: hidden;
+  color: var(--neo-text-muted);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.neo-account-menu__header {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-bottom: 6px;
+  padding: 8px 10px 10px;
+  border-bottom: 1px solid var(--neo-border-default);
+}
+
+.neo-account-menu__header strong {
+  font-size: var(--neo-font-size-sm);
+}
+
+.neo-account-menu__header span {
+  overflow-wrap: anywhere;
+  color: var(--neo-text-muted);
+  font-size: 0.8rem;
+}
+
+.neo-profile-summary__heading {
+  margin: 0;
+  font-size: var(--neo-font-size-lg);
+}
+
+.neo-profile-summary__permissions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.neo-profile-summary__empty {
+  color: var(--neo-text-muted);
+  font-size: var(--neo-font-size-sm);
+}
+
+@media (max-width: 900px) {
+  .neo-brand__tagline,
+  .neo-account-menu__text {
+    display: none;
+  }
+}
+
+@media (max-width: 767px) {
+  .neo-brand__mark {
+    width: 1.75rem;
+    height: 1.75rem;
+  }
 }
 
 @media (max-width: 640px) {

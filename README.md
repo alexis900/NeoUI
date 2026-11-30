@@ -2,7 +2,7 @@
 
 NeoUI es la biblioteca de interfaz compartida del ecosistema Neo. Es código de build-time, no un servicio: no contiene rutas, clientes de API, autenticación, autorización, persistencia ni textos de producto.
 
-**Estado:** 0.1.7, reescritura desde cero. La versión anterior está archivada en el tag `archive/0.1.0`.
+**Estado:** 0.2.0, reescritura desde cero. La versión anterior está archivada en el tag `archive/0.1.0`.
 
 ## Paquetes
 
@@ -31,13 +31,38 @@ Tema oscuro y densidad:
 
 La aplicación decide y persiste el tema. NeoUI no escribe en `localStorage` ni asume preferencias.
 
+### Exportar el tema
+
+`tokens.css` es la única fuente de verdad. `@neoui/tokens/theme-export` lo lee
+sin duplicar la paleta:
+
+```ts
+import { readFile } from 'node:fs/promises';
+import { exportThemeCss, exportThemeJson } from '@neoui/tokens/theme-export';
+
+const css = await readFile('node_modules/@neoui/tokens/src/tokens.css', 'utf8');
+console.log(exportThemeCss(css, 'dark'));
+console.log(exportThemeJson(css, 'light'));
+```
+
+O por CLI:
+
+```sh
+pnpm --filter @neoui/tokens export-theme --theme dark --format css
+pnpm --filter @neoui/tokens export-theme --theme all --format json
+```
+
+La exportación incluye primitivas y semánticas de `:root` y los overrides de
+`[data-theme="dark"]`.
+
 ## Componentes
 
-- **Layout:** `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `PageHeader`, `Card`, `Stack`, `Grid`, `SkipLink`.
+- **Layout:** `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `Brand`, `PageHeader`, `Card`, `Stack`, `Grid`, `SkipLink`.
 - **Formularios:** `Button`, `IconButton`, `TextField`, `TextAreaField`, `SelectField`, `Checkbox`, `RadioGroup`, `Switch`, `SearchField`, `PasswordField`, `Fieldset`, `FormActions`.
 - **Datos:** `Table`, `DataTable`, `Pagination`, `Badge`, `Tag`, `Avatar`, `DescriptionList`, `EmptyState`.
 - **Feedback:** `Alert`, `ToastProvider`, `useToast`, `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Spinner`, `Skeleton`, `LoadingState`, `Progress`.
-- **Navegación:** `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`.
+- **Navegación:** `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`, `AccountMenu`.
+- **Cuenta:** `ProfileSummary` para detalles, permisos y aviso de solo lectura.
 - **Utilidad:** `VisuallyHidden`.
 
 ## Catálogo

@@ -1,9 +1,10 @@
 import { useState } from 'react';
 import {
+  AccountMenu,
   Alert,
   AppShell,
-  Avatar,
   Badge,
+  Brand,
   Breadcrumb,
   Button,
   Card,
@@ -16,11 +17,10 @@ import {
   FormActions,
   Grid,
   Header,
-  Menu,
-  MenuItem,
   PageHeader,
   Pagination,
   PasswordField,
+  ProfileSummary,
   Progress,
   RadioGroup,
   SearchField,
@@ -85,12 +85,21 @@ export function Catalog() {
             }
             search={<SearchField label="Search" placeholder="Search members" />}
             user={
-              <Menu label={<Avatar name="Ada Lovelace" size="sm" />} triggerLabel="Account menu">
-                <MenuItem onSelect={() => setDialogOpen(true)}>Account settings</MenuItem>
-                <MenuItem danger>Sign out</MenuItem>
-              </Menu>
+              <AccountMenu
+                name="Ada Lovelace"
+                email="ada@acme.test"
+                triggerLabel="Account menu"
+                accountLabel="Account settings"
+                onAccount={() => setDialogOpen(true)}
+                providerLabel="Open identity provider"
+                onProvider={() => {}}
+                signOutLabel="Sign out"
+                onSignOut={() => {}}
+              />
             }
-          />
+          >
+            <Brand name="NeoUI" tagline="Shared interface system" />
+          </Header>
         }
         sidebar={
           <Sidebar label="Primary" footer={<Tag>NeoID 0.1</Tag>}>
@@ -145,6 +154,17 @@ export function Catalog() {
               </Stack>
             </Card>
           </Grid>
+
+          <ProfileSummary
+            details={[
+              { term: 'Identity', description: 'Ada Lovelace' },
+              { term: 'Email', description: 'ada@acme.test' },
+              { term: 'Organization', description: 'Acme' },
+            ]}
+            permissionsLabel="Permissions"
+            permissions={['org.member.read', 'org.app.read']}
+            notice="Password and MFA are managed by the identity provider."
+          />
 
           <Tabs
             label="Sections"
