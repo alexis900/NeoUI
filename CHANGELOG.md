@@ -2,6 +2,14 @@
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-02
+
+### Added
+
+- `ReleaseNotes`: bloque compartido de solo lectura para las novedades de una versión, con título y markdown.
+
+## [0.2.0] - 2026-11-30
+
 ### Added
 
 - `Brand`: lockup de producto (marca, nombre y tagline) para cabeceras.

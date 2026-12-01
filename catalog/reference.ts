@@ -372,6 +372,13 @@ export const reference: ReferenceGroup[] = [
         states: 'Avatar solo en pantallas estrechas; nombre y correo visibles en escritorio.',
       },
       {
+        name: 'ReleaseNotes',
+        summary: 'Bloque de solo lectura para las novedades de una versión.',
+        props: 'title, markdown, className',
+        keyboard: 'Ninguno propio; no contiene controles.',
+        states: 'Con markdown corto o largo y en ambos temas.',
+      },
+      {
         name: 'ProfileSummary',
         summary: 'Resumen de solo lectura con detalles, permisos y aviso opcional.',
         props: 'details, permissionsLabel, permissions, permissionsEmptyLabel, notice',

@@ -186,6 +186,20 @@ describe('layout', () => {
     assert.match(profile, /Managed upstream\./);
   });
 
+  it('renders release notes as a labelled read-only section', () => {
+    const notes = render(
+      React.createElement(ui.ReleaseNotes, {
+        title: 'What changed in 0.2.3',
+        markdown: '### Fixed\n- Publication recovery',
+      }),
+    );
+    assert.match(notes, /class="neo-release-notes"/);
+    assert.match(notes, /aria-labelledby="[^"]+"/);
+    assert.match(notes, /What changed in 0\.2\.3/);
+    assert.match(notes, /neo-release-notes__body/);
+    assert.match(notes, /Publication recovery/);
+  });
+
   it('renders breadcrumb current page and tabs semantics', () => {
     const breadcrumb = render(
       React.createElement(ui.Breadcrumb, {

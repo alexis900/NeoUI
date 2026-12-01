@@ -23,6 +23,7 @@ import {
   ProfileSummary,
   Progress,
   RadioGroup,
+  ReleaseNotes,
   SearchField,
   SelectField,
   Sidebar,
@@ -164,6 +165,11 @@ export function Catalog() {
             permissionsLabel="Permissions"
             permissions={['org.member.read', 'org.app.read']}
             notice="Password and MFA are managed by the identity provider."
+          />
+
+          <ReleaseNotes
+            title="What changed in 0.2.3"
+            markdown={'### Fixed\n- Publication recovery\n- Atomic refresh requests'}
           />
 
           <Tabs

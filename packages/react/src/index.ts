@@ -63,5 +63,8 @@ export type { TabItem } from './navigation.js';
 export { AccountMenu, ProfileSummary } from './account.js';
 export type { AccountMenuProps, ProfileSummaryProps } from './account.js';
 
+export { ReleaseNotes } from './release-notes.js';
+export type { ReleaseNotesProps } from './release-notes.js';
+
 export { SkipLink, VisuallyHidden } from './utils.js';
 export type { NeoDensity, NeoTheme } from '@neoui/tokens';
