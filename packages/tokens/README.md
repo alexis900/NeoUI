@@ -22,6 +22,12 @@ Densidad:
 
 La preferencia de tema la persiste la aplicación. NeoUI no escribe en `localStorage` ni asume `prefers-color-scheme`.
 
+## Exportar
+
+`@neoui/tokens/theme-export` lee `tokens.css` y devuelve CSS o JSON sin duplicar
+la paleta. También está el CLI `pnpm --filter @neoui/tokens export-theme`.
+Consulta el README principal para los ejemplos.
+
 ## Capas
 
 - **Primitivas** (`--neo-primitive-*`): privadas de NeoUI.

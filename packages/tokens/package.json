@@ -1,6 +1,6 @@
 {
   "name": "@neoui/tokens",
-  "version": "0.1.7",
+  "version": "0.2.1",
   "private": true,
   "license": "Apache-2.0",
   "type": "module",
@@ -13,14 +13,22 @@
       "import": "./dist/index.js",
       "default": "./dist/index.js"
     },
-    "./tokens.css": "./src/tokens.css"
+    "./tokens.css": "./src/tokens.css",
+    "./theme-export": {
+      "types": "./src/theme-export.d.ts",
+      "import": "./src/theme-export.mjs",
+      "default": "./src/theme-export.mjs"
+    }
   },
   "files": [
     "dist",
     "src/tokens.css",
+    "src/theme-export.mjs",
+    "src/theme-export.d.ts",
     "README.md"
   ],
   "scripts": {
-    "build": "tsc -b"
+    "build": "tsc -b",
+    "export-theme": "node scripts/export-theme.mjs"
   }
 }

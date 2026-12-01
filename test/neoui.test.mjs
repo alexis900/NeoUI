@@ -128,6 +128,78 @@ describe('layout', () => {
     assert.match(html, /aria-expanded="false"/);
   });
 
+  it('renders the brand lockup and the account menu', () => {
+    const brand = render(
+      React.createElement(ui.Brand, { name: 'NeoDNS', tagline: 'DNS zones' }),
+    );
+    assert.match(brand, /neo-brand__mark/);
+    assert.match(brand, /neo-brand__name[^>]*>NeoDNS/);
+    assert.match(brand, /neo-brand__tagline[^>]*>DNS zones/);
+
+    const menu = render(
+      React.createElement(ui.AccountMenu, {
+        name: 'Ada Lovelace',
+        email: 'ada@example.test',
+        triggerLabel: 'Account menu',
+        accountLabel: 'Account settings',
+        onAccount() {},
+        providerLabel: 'Open provider',
+        onProvider() {},
+        signOutLabel: 'Sign out',
+        onSignOut() {},
+      }),
+    );
+    assert.match(menu, /aria-label="Account menu"/);
+    assert.match(menu, /neo-account-menu__trigger/);
+    assert.match(menu, /Ada Lovelace/);
+    assert.match(menu, /ada@example\.test/);
+
+    const openMenu = render(
+      React.createElement(
+        ui.Menu,
+        {
+          label: 'AD',
+          triggerLabel: 'Account menu',
+          defaultOpen: true,
+        },
+        React.createElement(ui.MenuItem, null, 'Account settings'),
+        React.createElement(ui.MenuItem, { danger: true }, 'Sign out'),
+      ),
+    );
+    assert.match(openMenu, /role="menu"/);
+    assert.match(openMenu, /Account settings/);
+    assert.match(openMenu, /neo-menu__item--danger/);
+
+    const profile = render(
+      React.createElement(ui.ProfileSummary, {
+        details: [
+          { term: 'Identity', description: 'Ada Lovelace' },
+          { term: 'Email', description: 'ada@example.test' },
+        ],
+        permissionsLabel: 'Permissions',
+        permissions: ['project.read', 'project.write'],
+        notice: 'Managed upstream.',
+      }),
+    );
+    assert.match(profile, /neo-profile-summary__heading[^>]*>Permissions/);
+    assert.match(profile, /project\.read/);
+    assert.match(profile, /Managed upstream\./);
+  });
+
+  it('renders release notes as a labelled read-only section', () => {
+    const notes = render(
+      React.createElement(ui.ReleaseNotes, {
+        title: 'What changed in 0.2.3',
+        markdown: '### Fixed\n- Publication recovery',
+      }),
+    );
+    assert.match(notes, /class="neo-release-notes"/);
+    assert.match(notes, /aria-labelledby="[^"]+"/);
+    assert.match(notes, /What changed in 0\.2\.3/);
+    assert.match(notes, /neo-release-notes__body/);
+    assert.match(notes, /Publication recovery/);
+  });
+
   it('renders breadcrumb current page and tabs semantics', () => {
     const breadcrumb = render(
       React.createElement(ui.Breadcrumb, {
