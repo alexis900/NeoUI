@@ -66,5 +66,8 @@ export type { AccountMenuProps, ProfileSummaryProps } from './account.js';
 export { ReleaseNotes } from './release-notes.js';
 export type { ReleaseNotesProps } from './release-notes.js';
 
+export { MoonIcon, SunIcon } from './icons.js';
+export type { IconProps } from './icons.js';
+
 export { SkipLink, VisuallyHidden } from './utils.js';
 export type { NeoDensity, NeoTheme } from '@neoui/tokens';
