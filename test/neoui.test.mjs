@@ -305,6 +305,20 @@ describe('feedback', () => {
   });
 });
 
+describe('icons', () => {
+  it('renders decorative theme icons without entering the tab order', () => {
+    const sun = render(React.createElement(ui.SunIcon));
+    const moon = render(React.createElement(ui.MoonIcon));
+    for (const html of [sun, moon]) {
+      assert.match(html, /aria-hidden="true"/);
+      assert.match(html, /focusable="false"/);
+      assert.match(html, /stroke="currentColor"/);
+    }
+    assert.match(sun, /<circle/);
+    assert.match(moon, /<path/);
+  });
+});
+
 describe('tokens contract', () => {
   it('defines every public token and both themes', async () => {
     const css = await readFile(
