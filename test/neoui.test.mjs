@@ -307,15 +307,23 @@ describe('feedback', () => {
 
 describe('icons', () => {
   it('renders decorative theme icons without entering the tab order', () => {
-    const sun = render(React.createElement(ui.SunIcon));
-    const moon = render(React.createElement(ui.MoonIcon));
-    for (const html of [sun, moon]) {
+    const names = [
+      'EditIcon',
+      'LayersIcon',
+      'MoonIcon',
+      'MoreIcon',
+      'SettingsIcon',
+      'ShieldIcon',
+      'SunIcon',
+      'UsersIcon',
+    ];
+    for (const name of names) {
+      assert.equal(typeof ui[name], 'function', `${name} must be exported`);
+      const html = render(React.createElement(ui[name]));
       assert.match(html, /aria-hidden="true"/);
       assert.match(html, /focusable="false"/);
       assert.match(html, /stroke="currentColor"/);
     }
-    assert.match(sun, /<circle/);
-    assert.match(moon, /<path/);
   });
 });
 
