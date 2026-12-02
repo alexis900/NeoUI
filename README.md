@@ -63,7 +63,8 @@ La exportación incluye primitivas y semánticas de `:root` y los overrides de
 - **Feedback:** `Alert`, `ToastProvider`, `useToast`, `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Spinner`, `Skeleton`, `LoadingState`, `Progress`.
 - **Navegación:** `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`, `AccountMenu`.
 - **Cuenta:** `ProfileSummary` para detalles, permisos y aviso de solo lectura.
-- **Utilidad:** `VisuallyHidden`, `SunIcon`, `MoonIcon`.
+- **Utilidad:** `VisuallyHidden`.
+- **Iconos:** `SunIcon`, `MoonIcon`, `SettingsIcon`, `UsersIcon`, `MoreIcon`, `EditIcon`, `ShieldIcon`, `LayersIcon`.
 
 ## Catálogo
 

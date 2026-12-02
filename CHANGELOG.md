@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.3] - 2026-12-02
+
+### Added
+
+- Set completo de iconos decorativos: `SunIcon`, `MoonIcon`, `SettingsIcon`,
+  `UsersIcon`, `MoreIcon`, `EditIcon`, `ShieldIcon` y `LayersIcon`.
+
 ## [0.2.2] - 2026-12-02
 
 ### Added
