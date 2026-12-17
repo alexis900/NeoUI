@@ -119,6 +119,13 @@ export const reference: ReferenceGroup[] = [
         states: 'Normal, hover, foco, disabled y pressed (aria-pressed) cuando aplica.',
       },
       {
+        name: 'SignInButton',
+        summary: 'Botón reutilizable para iniciar sesión mediante un proveedor delegado.',
+        props: 'label (obligatorio), onSignIn (obligatorio), variant, size, loading, loadingLabel, leadingIcon, disabled',
+        keyboard: 'Enter y Espacio activan el botón nativo.',
+        states: 'Normal, hover, foco, disabled y loading (aria-busy, deshabilitado).',
+      },
+      {
         name: 'TextField',
         summary: 'Campo de texto de una línea con label, hint y error.',
         props: 'label, hint, error, required, name, id, ...input',

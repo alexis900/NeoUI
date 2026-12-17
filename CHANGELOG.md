@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.4] - 2026-12-17
+
+### Added
+
+- `SignInButton` reutilizable para iniciar sesión con un proveedor delegado; recibe la etiqueta traducida y la acción del consumidor.
+
 ## [0.2.3] - 2026-12-02
 
 ### Added
