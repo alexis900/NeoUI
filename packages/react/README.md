@@ -20,9 +20,9 @@ Toda copia visible se pasa por props. El estado relevante es controlado por la a
 - Feedback: `Alert`, `ToastProvider`, `useToast`, `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Spinner`, `Skeleton`, `LoadingState`, `Progress`.
 - Navegación: `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`, `AccountMenu`.
 - Cuenta: `ProfileSummary` con detalles, permisos y aviso opcional.
-- Utilidad: `VisuallyHidden`, `SkipLink`.
+- Utilidad: `VisuallyHidden`, `SkipLink`, `ThemeProvider`, `useTheme`, `ThemeToggle`.
 
-`Menu` acepta `triggerLabel` cuando el disparador no tiene texto visible (por ejemplo, un avatar) y cierra el panel al activar un elemento. `AccountMenu` compone avatar, nombre, correo y acciones de sesión; todo el texto llega por props. `SignInButton` expone un botón primario para iniciar sesión en un proveedor delegado; la etiqueta traducida y la acción (`onSignIn`) las decide la aplicación.
+`Menu` acepta `triggerLabel` cuando el disparador no tiene texto visible (por ejemplo, un avatar) y cierra el panel al activar un elemento. `AccountMenu` compone avatar, nombre, correo y acciones de sesión; todo el texto llega por props. `SignInButton` expone un botón primario para iniciar sesión en un proveedor delegado; la etiqueta traducida y la acción (`onSignIn`) las decide la aplicación. `ThemeProvider` aplica el tema controlado por la aplicación y resuelve `system`, sin persistencia; `ThemeToggle` pide el tema contrario con etiquetas recibidas por props. `AuthLayout` admite `corner` para un control auxiliar en la esquina de la tarjeta.
 
 ## Accesibilidad
 
