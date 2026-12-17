@@ -1533,6 +1533,47 @@ body:has(dialog[open]) {
   gap: 0.4rem;
 }
 
+/* Access screens */
+
+.neo-auth-layout {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: var(--neo-space-8) var(--neo-space-4);
+}
+
+.neo-auth-layout__card {
+  width: min(28rem, 100%);
+  padding: clamp(1.5rem, 4vw, 2.5rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.neo-auth-layout__header {
+  display: grid;
+  gap: var(--neo-space-2);
+}
+
+.neo-auth-layout__header h1 {
+  margin: 0;
+  font-size: clamp(1.5rem, 3vw, 2rem);
+}
+
+.neo-auth-layout__header p {
+  margin: 0;
+  color: var(--neo-text-muted);
+  line-height: 1.5;
+}
+
+.neo-auth-layout__footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--neo-space-4);
+  color: var(--neo-text-muted);
+  font-size: var(--neo-font-size-xs);
+}
+
 .neo-profile-summary__empty {
   color: var(--neo-text-muted);
   font-size: var(--neo-font-size-sm);

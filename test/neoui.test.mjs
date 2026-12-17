@@ -353,6 +353,41 @@ describe('icons', () => {
   });
 });
 
+describe('auth', () => {
+  it('composes the shared access layout with header and footer slots', () => {
+    const html = render(
+      React.createElement(
+        ui.AuthLayout,
+        {
+          footer: React.createElement('span', null, 'Needs a role'),
+        },
+        React.createElement(ui.Brand, { name: 'NeoHub' }),
+        React.createElement(ui.AuthHeader, {
+          title: 'Iniciar sesión con NeoID',
+          description: 'NeoHub delega la autenticación en NeoID.',
+        }),
+        React.createElement(ui.SignInButton, {
+          label: 'Iniciar sesión con NeoID',
+          onSignIn() {},
+        }),
+      ),
+    );
+    assert.match(html, /<main id="neo-main" class="neo-auth-layout"/);
+    assert.match(html, /neo-auth-layout__card/);
+    assert.match(html, /neo-auth-layout__header/);
+    assert.match(html, /<h1>Iniciar sesión con NeoID<\/h1>/);
+    assert.match(html, /<footer class="neo-auth-layout__footer">/);
+    assert.match(html, /Needs a role/);
+    assert.match(html, /neo-sign-in-button/);
+
+    const embedded = render(
+      React.createElement(ui.AuthLayout, { as: 'div' }, 'Embedded'),
+    );
+    assert.match(embedded, /<div class="neo-auth-layout">/);
+    assert.doesNotMatch(embedded, /<main/);
+  });
+});
+
 describe('tokens contract', () => {
   it('defines every public token and both themes', async () => {
     const css = await readFile(

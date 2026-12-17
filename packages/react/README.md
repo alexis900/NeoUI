@@ -14,7 +14,7 @@ Toda copia visible se pasa por props. El estado relevante es controlado por la a
 
 ## Componentes
 
-- Layout: `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `Brand`, `PageHeader`, `Card`, `Stack`, `Grid`.
+- Layout: `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `Brand`, `PageHeader`, `Card`, `Stack`, `Grid`, `AuthLayout`, `AuthHeader`.
 - Formularios: `Button`, `IconButton`, `SignInButton`, `TextField`, `TextAreaField`, `SelectField`, `Checkbox`, `RadioGroup`, `Switch`, `SearchField`, `PasswordField`, `Fieldset`, `FormActions`.
 - Datos: `Table`, `DataTable`, `Pagination`, `Badge`, `Tag`, `Avatar`, `DescriptionList`, `EmptyState`.
 - Feedback: `Alert`, `ToastProvider`, `useToast`, `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Spinner`, `Skeleton`, `LoadingState`, `Progress`.
