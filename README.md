@@ -31,6 +31,19 @@ Tema oscuro y densidad:
 
 La aplicación decide y persiste el tema. NeoUI no escribe en `localStorage` ni asume preferencias.
 
+`ThemeProvider` aplica el tema seleccionado a `data-theme` en el documento y resuelve `system` con `prefers-color-scheme`; el estado y la persistencia siguen en la aplicación:
+
+```tsx
+import { ThemeProvider, ThemeToggle } from '@neoui/react';
+
+<ThemeProvider theme={theme} onThemeChange={setTheme}>
+  <ThemeToggle
+    labelToLight="Cambiar a modo claro"
+    labelToDark="Cambiar a modo oscuro"
+  />
+</ThemeProvider>
+```
+
 ### Exportar el tema
 
 `tokens.css` es la única fuente de verdad. `@neoui/tokens/theme-export` lo lee
@@ -64,8 +77,13 @@ La exportación incluye primitivas y semánticas de `:root` y los overrides de
 - **Navegación:** `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`, `AccountMenu`.
 - **Cuenta:** `ProfileSummary` para detalles, permisos y aviso de solo lectura.
   `SignInButton` encapsula el inicio de sesión delegado y recibe `label` y `onSignIn` del consumidor.
-- **Utilidad:** `VisuallyHidden`.
+- **Utilidad:** `VisuallyHidden`, `ThemeProvider`, `useTheme`, `ThemeToggle`.
 - **Iconos:** `SunIcon`, `MoonIcon`, `SettingsIcon`, `UsersIcon`, `MoreIcon`, `EditIcon`, `ShieldIcon`, `LayersIcon`.
+
+`ThemeProvider` recibe el tema controlado por la aplicación (`light`, `dark` o `system`), aplica
+`data-theme` en el documento y resuelve `system` con `prefers-color-scheme`, sin persistir nada.
+`ThemeToggle` es un botón de icono que solicita el tema contrario con etiquetas accesibles
+traducidas por el consumidor.
 
 ## Catálogo
 

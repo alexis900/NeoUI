@@ -1549,6 +1549,11 @@ body:has(dialog[open]) {
   gap: 1.25rem;
 }
 
+.neo-auth-layout__corner {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .neo-auth-layout__header {
   display: grid;
   gap: var(--neo-space-2);

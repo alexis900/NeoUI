@@ -385,6 +385,64 @@ describe('auth', () => {
     );
     assert.match(embedded, /<div class="neo-auth-layout">/);
     assert.doesNotMatch(embedded, /<main/);
+
+    const withCorner = render(
+      React.createElement(
+        ui.AuthLayout,
+        { corner: React.createElement('span', null, 'Corner control') },
+        'Content',
+      ),
+    );
+    assert.match(withCorner, /neo-auth-layout__corner/);
+    assert.match(withCorner, /Corner control/);
+  });
+});
+
+describe('theme', () => {
+  it('renders a labelled toggle with consumer-provided copy for each resolved theme', () => {
+    const light = render(
+      React.createElement(
+        ui.ThemeProvider,
+        { theme: 'light' },
+        React.createElement(ui.ThemeToggle, {
+          labelToLight: 'Switch to light mode',
+          labelToDark: 'Switch to dark mode',
+        }),
+      ),
+    );
+    assert.match(light, /aria-label="Switch to dark mode"/);
+    assert.match(light, /neo-icon-button/);
+    assert.match(light, /neo-button--tertiary/);
+    assert.match(light, /M13\.5 9\.5/);
+    assert.doesNotMatch(light, /aria-pressed/);
+
+    const dark = render(
+      React.createElement(
+        ui.ThemeProvider,
+        { theme: 'dark' },
+        React.createElement(ui.ThemeToggle, {
+          labelToLight: 'Switch to light mode',
+          labelToDark: 'Switch to dark mode',
+          size: 'sm',
+        }),
+      ),
+    );
+    assert.match(dark, /aria-label="Switch to light mode"/);
+    assert.match(dark, /neo-button--sm/);
+    assert.match(dark, /<circle cx="8" cy="8" r="2\.75"/);
+  });
+
+  it('requires a provider for theme controls', () => {
+    assert.throws(
+      () =>
+        render(
+          React.createElement(ui.ThemeToggle, {
+            labelToLight: 'Light',
+            labelToDark: 'Dark',
+          }),
+        ),
+      /ThemeProvider/,
+    );
   });
 });
 

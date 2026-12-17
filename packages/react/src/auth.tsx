@@ -7,15 +7,18 @@ export type AuthLayoutProps = {
   children: ReactNode;
   /** Secondary information rendered below the main action. */
   footer?: ReactNode;
+  /** Optional control rendered at the top-right corner of the card, such as a theme switch. */
+  corner?: ReactNode;
   className?: string;
   /** Root element. Use `div` only when embedding the layout inside another landmark. */
   as?: 'main' | 'div';
 };
 
 /** Centered access surface shared by delegated sign-in screens. */
-export function AuthLayout({ children, footer, className, as = 'main' }: AuthLayoutProps) {
+export function AuthLayout({ children, footer, corner, className, as = 'main' }: AuthLayoutProps) {
   const content = (
     <Card className="neo-auth-layout__card">
+      {corner ? <div className="neo-auth-layout__corner">{corner}</div> : null}
       {children}
       {footer ? <footer className="neo-auth-layout__footer">{footer}</footer> : null}
     </Card>

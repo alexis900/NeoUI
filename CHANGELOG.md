@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+## [0.2.6] - 2026-12-18
+
+### Added
+
+- `ThemeProvider`, `useTheme` y `ThemeToggle`: tema claro/oscuro/sistema controlado por la aplicación, aplicación a `data-theme` y botón de icono con etiquetas accesibles recibidas por props.
+- `AuthLayout` admite `corner` para colocar un control auxiliar en la esquina superior derecha de la tarjeta.
+
 ## [0.2.5] - 2026-12-18
 
 ### Added

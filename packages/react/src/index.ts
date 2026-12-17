@@ -68,6 +68,13 @@ export type { AccountMenuProps, ProfileSummaryProps } from './account.js';
 export { AuthHeader, AuthLayout } from './auth.js';
 export type { AuthHeaderProps, AuthLayoutProps } from './auth.js';
 
+export { ThemeProvider, ThemeToggle, useTheme } from './theme.js';
+export type {
+  NeoThemePreference,
+  ThemeContextValue,
+  ThemeToggleProps,
+} from './theme.js';
+
 export { ReleaseNotes } from './release-notes.js';
 export type { ReleaseNotesProps } from './release-notes.js';
 
