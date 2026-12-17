@@ -30,8 +30,8 @@ function prefersDark(): boolean {
   );
 }
 
-function resolveTheme(theme: NeoThemePreference): NeoTheme {
-  return theme === 'system' ? (prefersDark() ? 'dark' : 'light') : theme;
+function resolveTheme(theme: NeoThemePreference, systemDark: boolean): NeoTheme {
+  return theme === 'system' ? (systemDark ? 'dark' : 'light') : theme;
 }
 
 function applyTheme(theme: NeoTheme) {
@@ -55,15 +55,14 @@ export function ThemeProvider({
   onThemeChange?: (theme: NeoThemePreference) => void;
   children: ReactNode;
 }) {
-  const [resolved, setResolved] = useState<NeoTheme>(() => resolveTheme(theme));
+  const [systemDark, setSystemDark] = useState<boolean>(prefersDark);
+  const resolved = resolveTheme(theme, systemDark);
 
   useEffect(() => {
-    const apply = () => {
-      const next = resolveTheme(theme);
-      setResolved(next);
-      applyTheme(next);
-    };
-    apply();
+    applyTheme(resolved);
+  }, [resolved]);
+
+  useEffect(() => {
     if (
       theme !== 'system' ||
       typeof window === 'undefined' ||
@@ -72,8 +71,9 @@ export function ThemeProvider({
       return;
     }
     const media = window.matchMedia('(prefers-color-scheme: dark)');
-    media.addEventListener('change', apply);
-    return () => media.removeEventListener('change', apply);
+    const onChange = () => setSystemDark(media.matches);
+    media.addEventListener('change', onChange);
+    return () => media.removeEventListener('change', onChange);
   }, [theme]);
 
   const setTheme = useCallback(
