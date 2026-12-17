@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.7] - 2026-12-18
+
+### Fixed
+
+- `ThemeProvider` deriva el tema resuelto del estado controlado por la aplicación en el mismo render, de modo que el icono y la etiqueta de `ThemeToggle` cambian sin un frame desfasado.
+
 ## [0.2.6] - 2026-12-18
 
 ### Added

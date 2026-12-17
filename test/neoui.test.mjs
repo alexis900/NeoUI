@@ -4,6 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
+import { JSDOM } from 'jsdom';
 import { createServer } from 'vite';
 
 let server;
@@ -443,6 +444,63 @@ describe('theme', () => {
         ),
       /ThemeProvider/,
     );
+  });
+
+  it('updates the resolved theme and label when the application changes it', async () => {
+    const dom = new JSDOM('<!doctype html><html><body><div id="root"></div></body></html>', {
+      url: 'https://example.test/',
+    });
+    const previous = {
+      window: globalThis.window,
+      document: globalThis.document,
+      act: globalThis.IS_REACT_ACT_ENVIRONMENT,
+    };
+    globalThis.window = dom.window;
+    globalThis.document = dom.window.document;
+    globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+    try {
+      const { createRoot } = await import('react-dom/client');
+      const root = createRoot(dom.window.document.getElementById('root'));
+      function Harness() {
+        const [theme, setTheme] = React.useState('light');
+        return React.createElement(
+          ui.ThemeProvider,
+          { theme, onThemeChange: setTheme },
+          React.createElement(ui.ThemeToggle, {
+            labelToLight: 'Switch to light mode',
+            labelToDark: 'Switch to dark mode',
+          }),
+        );
+      }
+
+      await React.act(async () => {
+        root.render(React.createElement(Harness));
+      });
+      assert.equal(dom.window.document.documentElement.dataset.theme, 'light');
+      const toggle = dom.window.document.querySelector('button');
+      assert.equal(toggle.getAttribute('aria-label'), 'Switch to dark mode');
+
+      await React.act(async () => {
+        toggle.dispatchEvent(new dom.window.MouseEvent('click', { bubbles: true }));
+      });
+      assert.equal(dom.window.document.documentElement.dataset.theme, 'dark');
+      assert.equal(
+        dom.window.document.querySelector('button').getAttribute('aria-label'),
+        'Switch to light mode',
+      );
+
+      await React.act(async () => {
+        root.unmount();
+      });
+    } finally {
+      if (previous.window === undefined) delete globalThis.window;
+      else globalThis.window = previous.window;
+      if (previous.document === undefined) delete globalThis.document;
+      else globalThis.document = previous.document;
+      if (previous.act === undefined) delete globalThis.IS_REACT_ACT_ENVIRONMENT;
+      else globalThis.IS_REACT_ACT_ENVIRONMENT = previous.act;
+      dom.window.close();
+    }
   });
 });
 
