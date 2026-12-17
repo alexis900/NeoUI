@@ -1,5 +1,7 @@
 export { Button, IconButton } from './Button.js';
 export type { ButtonProps, IconButtonProps } from './Button.js';
+export { SignInButton } from './SignInButton.js';
+export type { SignInButtonProps } from './SignInButton.js';
 
 export {
   Checkbox,

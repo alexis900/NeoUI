@@ -84,6 +84,32 @@ describe('forms', () => {
     assert.match(html, /aria-busy="true"/);
     assert.match(html, /Saving/);
   });
+
+  it('renders the reusable sign-in button with consumer-provided copy', () => {
+    const html = render(
+      React.createElement(ui.SignInButton, {
+        label: 'Iniciar sesión con NeoID',
+        onSignIn() {},
+      }),
+    );
+    assert.match(html, /neo-sign-in-button/);
+    assert.match(html, /neo-button--primary/);
+    assert.match(html, /type="button"/);
+    assert.match(html, /Iniciar sesión con NeoID/);
+    assert.doesNotMatch(html, /<svg/);
+
+    const loading = render(
+      React.createElement(ui.SignInButton, {
+        label: 'Iniciar sesión con NeoID',
+        loading: true,
+        loadingLabel: 'Redirigiendo a NeoID',
+        onSignIn() {},
+      }),
+    );
+    assert.match(loading, /disabled=""/);
+    assert.match(loading, /aria-busy="true"/);
+    assert.match(loading, /Redirigiendo a NeoID/);
+  });
 });
 
 describe('layout', () => {

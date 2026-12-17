@@ -27,6 +27,7 @@ import {
   SearchField,
   SelectField,
   Sidebar,
+  SignInButton,
   SidebarGroup,
   SidebarItem,
   SkipLink,
@@ -274,6 +275,7 @@ export function Catalog() {
               <Button loading loadingLabel="Saving">
                 Save
               </Button>
+              <SignInButton label="Sign in with NeoID" onSignIn={() => {}} />
               <Tooltip label="Copies the member ID">
                 <Button variant="tertiary">Copy ID</Button>
               </Tooltip>

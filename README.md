@@ -58,11 +58,12 @@ La exportación incluye primitivas y semánticas de `:root` y los overrides de
 ## Componentes
 
 - **Layout:** `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `Brand`, `PageHeader`, `Card`, `Stack`, `Grid`, `SkipLink`.
-- **Formularios:** `Button`, `IconButton`, `TextField`, `TextAreaField`, `SelectField`, `Checkbox`, `RadioGroup`, `Switch`, `SearchField`, `PasswordField`, `Fieldset`, `FormActions`.
+- **Formularios:** `Button`, `IconButton`, `SignInButton`, `TextField`, `TextAreaField`, `SelectField`, `Checkbox`, `RadioGroup`, `Switch`, `SearchField`, `PasswordField`, `Fieldset`, `FormActions`.
 - **Datos:** `Table`, `DataTable`, `Pagination`, `Badge`, `Tag`, `Avatar`, `DescriptionList`, `EmptyState`.
 - **Feedback:** `Alert`, `ToastProvider`, `useToast`, `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Spinner`, `Skeleton`, `LoadingState`, `Progress`.
 - **Navegación:** `Breadcrumb`, `Tabs`, `Menu`, `MenuItem`, `AccountMenu`.
 - **Cuenta:** `ProfileSummary` para detalles, permisos y aviso de solo lectura.
+  `SignInButton` encapsula el inicio de sesión delegado y recibe `label` y `onSignIn` del consumidor.
 - **Utilidad:** `VisuallyHidden`.
 - **Iconos:** `SunIcon`, `MoonIcon`, `SettingsIcon`, `UsersIcon`, `MoreIcon`, `EditIcon`, `ShieldIcon`, `LayersIcon`.
 
