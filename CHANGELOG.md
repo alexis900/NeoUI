@@ -2,6 +2,12 @@
 
 ## [Unreleased]
 
+## [0.2.5] - 2026-12-18
+
+### Added
+
+- `AuthLayout` y `AuthHeader`: superficie centrada y cabecera para pantallas de acceso delegado, composables con `Brand`, `Stack` y `SignInButton`; `AuthLayout` admite `footer` y `as="div"` para incrustarse en el catálogo.
+
 ## [0.2.4] - 2026-12-17
 
 ### Added

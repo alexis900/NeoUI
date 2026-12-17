@@ -65,6 +65,9 @@ export type { TabItem } from './navigation.js';
 export { AccountMenu, ProfileSummary } from './account.js';
 export type { AccountMenuProps, ProfileSummaryProps } from './account.js';
 
+export { AuthHeader, AuthLayout } from './auth.js';
+export type { AuthHeaderProps, AuthLayoutProps } from './auth.js';
+
 export { ReleaseNotes } from './release-notes.js';
 export type { ReleaseNotesProps } from './release-notes.js';
 

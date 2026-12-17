@@ -57,7 +57,7 @@ La exportación incluye primitivas y semánticas de `:root` y los overrides de
 
 ## Componentes
 
-- **Layout:** `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `Brand`, `PageHeader`, `Card`, `Stack`, `Grid`, `SkipLink`.
+- **Layout:** `AppShell`, `Sidebar`, `SidebarGroup`, `SidebarItem`, `Header`, `Brand`, `PageHeader`, `Card`, `Stack`, `Grid`, `SkipLink`, `AuthLayout`, `AuthHeader`.
 - **Formularios:** `Button`, `IconButton`, `SignInButton`, `TextField`, `TextAreaField`, `SelectField`, `Checkbox`, `RadioGroup`, `Switch`, `SearchField`, `PasswordField`, `Fieldset`, `FormActions`.
 - **Datos:** `Table`, `DataTable`, `Pagination`, `Badge`, `Tag`, `Avatar`, `DescriptionList`, `EmptyState`.
 - **Feedback:** `Alert`, `ToastProvider`, `useToast`, `Dialog`, `ConfirmDialog`, `Drawer`, `Tooltip`, `Spinner`, `Skeleton`, `LoadingState`, `Progress`.
